@@ -1,0 +1,73 @@
+/** The Help page inside a venue's own dashboard. */
+export const adminHelp = {
+  title: 'Help',
+  hint: 'Short answers for everyday tasks, and a way to reach the Quebol team.',
+  ask: 'Ask for help',
+  requests: 'Your requests',
+  requestsHint: 'Replies from the Quebol team show up here.',
+  empty: 'No requests yet',
+  emptyHint: 'If something is not working or not clear, tell us and we will look at it.',
+  sent: 'Sent {{date}} by {{name}}',
+  sentPlain: 'Sent {{date}}',
+  reply: 'Reply from Quebol',
+  waiting: 'No reply yet.',
+  form: {
+    title: 'Ask the Quebol team',
+    hint: 'We reply on this page. Owners and managers of this restaurant can see the request.',
+    category: 'What is it about?',
+    subject: 'Subject',
+    subjectPlaceholder: 'For example: table 4 code opens the wrong table',
+    subjectError: 'Write a subject of at least 3 characters.',
+    message: 'What happened?',
+    messagePlaceholder: 'What you did, what you expected and what you saw instead',
+    messageHint: 'Add order or table numbers if you have them. Leave out passwords and card details.',
+    messageError: 'Tell us a little more, at least 5 characters.',
+    send: 'Send request',
+    sent: 'Request sent',
+    failed: 'Could not send this. Your text is still here, so try again.',
+  },
+  guides: 'How to',
+  openPage: 'Open {{page}}',
+  guide: {
+    tables: {
+      title: 'Put a code on a table',
+      body: 'Add a table with its number, then print its QR code and place it on the table. A guest who scans it is checked in at that table, and the order arrives with the table number on it.',
+      page: 'Tables',
+    },
+    orders: {
+      title: 'Move an order along',
+      body: 'New orders appear on their own. Accept one, then press the button on the card as it is prepared, ready and served. The guest sees each step on their phone.',
+      page: 'Orders',
+    },
+    scan: {
+      title: 'Add your menu from a photo',
+      body: 'Upload photos or a file of your printed menu. Check the dishes and prices it found, fix what is wrong and then add them. Nothing changes on your menu until you do.',
+      page: 'Menu',
+    },
+    soldOut: {
+      title: 'Mark a dish as sold out',
+      body: 'Find the dish in your menu and switch it off. Guests can no longer order it. Switch it back on when you have it again.',
+      page: 'Menu',
+    },
+    pause: {
+      title: 'Stop taking orders for a while',
+      body: 'Pause ordering in settings when the kitchen is full or you close early. Guests can still read the menu. Orders you already have are not affected.',
+      page: 'Settings',
+    },
+    team: {
+      title: 'Give your team their own sign-in',
+      body: 'Invite each person by email and pick a role. Kitchen sees orders, reception also handles tables, and managers can change the menu and settings.',
+      page: 'Team',
+    },
+    offers: {
+      title: 'Run an offer',
+      body: 'Create a discount with a code and choose when it starts and ends. Guests enter the code in their cart.',
+      page: 'Offers',
+    },
+    payments: {
+      title: 'Let guests pay from their phone',
+      body: 'Connect your business to Cashfree and finish their verification. Guests then get the choice to pay online. Until then they pay at the counter.',
+      page: 'Payments',
+    },
+  },
+}

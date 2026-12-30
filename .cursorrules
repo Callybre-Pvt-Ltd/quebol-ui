@@ -1,0 +1,94 @@
+# Quebol Frontend — Cursor Rules
+
+React 19 + Vite + TypeScript + styled-components + TanStack Query + react-i18next.
+Do not introduce another styling system, state library, or UI kit.
+
+## File structure
+
+Every component folder is exactly three files:
+
+- `index.tsx` — UI/JSX only. No `useState`, no `useEffect`, no business logic, no inline styles.
+- `helper.ts` — hooks, state, handlers, pure logic.
+- `styled.ts` — all styled-components. No comments inside this file.
+
+Locations:
+
+| Kind | Path |
+|------|------|
+| Feature components | `src/components/<feature>/<component>/` |
+| Pages | `src/pages/<page>/` (`index.tsx`, `helper.ts`, `styled.ts` only) |
+| Hooks | `src/hooks/<feature>/` |
+| Utils | `src/utils/<feature>/` |
+| Types | `src/types/<feature>.ts` |
+| Constants | `src/constants/<feature>.ts` |
+
+Never nest `components/`, `hooks/`, `utils/` inside a page folder.
+Hard max 500 lines per file; split before exceeding.
+
+## Styling
+
+- **No inline CSS.** No `style={{...}}`.
+- **No hex codes or literal colour names.** Use `palette` from `src/styles/theme.ts`.
+  If a colour is missing, add it to the palette first.
+- Use `spacing`, `radii`, `shadows`, `fontSizes`, `fontWeights` tokens — no magic numbers.
+- Media queries only via `${({ theme }) => theme.media.sm|md|lg|xl}` (640/768/1024/1280).
+- Reuse existing primitives: `Button`, `TextField`, `Select`, `BottomSheet`,
+  `EmptyState`, `Skeleton`, `ConfirmDialog`. Do not build new ones.
+
+## Mobile responsiveness (mandatory)
+
+Target floor is **320px**. A horizontal page scrollbar is a bug.
+
+- No unconditional `width`/`min-width` above 320px. Fixed pixel widths belong
+  inside a `theme.media.*` block or a deliberate `overflow-x: auto` scroller.
+- Prefer `min()`, `clamp()`, `%`, `fr`. For card grids use the `cardGrid(min)`
+  mixin, which floors the track at `min(<size>, 100%)`.
+- Flex/grid children holding text need `min-width: 0` (or `overflow: hidden`),
+  plus ellipsis when they must stay on one line. This is the most common cause
+  of sideways scroll.
+- Design every breakpoint, not just the current one. Check 320 / 375 / 768 / 1280.
+- Absolutely-positioned decoration must be clipped by an ancestor with
+  `overflow: hidden`, or hidden below the breakpoint where it fits.
+- Bottom navigation caps at four cells; the rest goes behind "More".
+- Never paper over overflow with `overflow-x: hidden` on a component.
+
+## Internationalisation
+
+- **No hardcoded user-facing strings.** Every label, placeholder and message uses `t()`.
+- Add new keys to `src/i18n/en/*.ts` in the right namespace.
+- Typecheck cannot catch a missing key — it renders as the raw key string.
+  Verify new keys resolve, including dynamic (`t(\`x.${id}\`)`) and plural (`_one`/`_other`) forms.
+
+## Data fetching
+
+- TanStack Query only. Keys come from `src/lib/query/keys.ts`.
+- Freshness tiers from `src/lib/query/cache.ts` (`freshFor`, `keepFor`).
+- Sockets push updates — do not add polling when a socket already covers it;
+  use `fallbackPoll(connected, ms)`.
+- Never fetch data the signed-in role cannot read; gate the query with `enabled`.
+
+## Role gating
+
+Navigation and routes must mirror the backend's `require_roles` guards. Showing a
+tab the API will refuse is worse than hiding it. `OWNER`/`MANAGER` manage the
+venue; `RECEPTION`/`KITCHEN` get the order screen only.
+
+## Before you finish — CI gates the deploy
+
+CI runs `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build`.
+
+```bash
+npm run preparepush && npm run build
+```
+
+- `npm run lint` is not `lint:fix`. Commit whatever the fixer changed, or CI fails
+  on rules that "passed" locally.
+- `npm ci` fails hard if `package-lock.json` is out of sync — commit both files
+  after any install.
+- Do not silence rules to go green (no `eslint-disable`, no `--max-warnings` bumps).
+- Pre-existing errors in files you did not touch still fail the build. Fix them.
+
+## Scope
+
+Do not change unrelated logic. Shared modules are used across pages — check every
+importer before editing. Remove dead code and unused imports as you go.
