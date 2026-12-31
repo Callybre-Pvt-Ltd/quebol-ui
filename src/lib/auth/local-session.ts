@@ -5,7 +5,7 @@ import { blockClerkSync } from '@/lib/auth/session-guard'
 import { queryClient } from '@/lib/query/client'
 import { clearPersistedQueryCache } from '@/lib/query/persist'
 
-export const SESSION_REPLACED_KEY = 'aahaar.sessionReplaced'
+export const SESSION_REPLACED_KEY = 'quebol.sessionReplaced'
 
 export function clearLocalSession() {
   tokenStore.clear()

@@ -1,4 +1,4 @@
-const KEY = 'aahaar.sidebarCollapsed'
+const KEY = 'quebol.sidebarCollapsed'
 
 const listeners = new Set<() => void>()
 let collapsed = localStorage.getItem(KEY) === '1'

@@ -49,7 +49,7 @@ export function CartProvider({
   restaurantId: string | undefined
   children: ReactNode
 }) {
-  const storageKey = restaurantId ? `aahaar.cart.${restaurantId}` : null
+  const storageKey = restaurantId ? `quebol.cart.${restaurantId}` : null
   const [saved] = useState(() => loadCart(storageKey))
   const [lines, setLines] = useState(saved.lines)
   const [orderNotes, setOrderNotes] = useState(saved.orderNotes)

@@ -9,7 +9,7 @@ import { consentStore } from '@/lib/privacy/consent'
  * Created only once somebody has said yes. Until then — and forever, if they
  * choose essential only — this returns null and no key is written.
  */
-const STORAGE_KEY = 'aahaar:visitor-key'
+const STORAGE_KEY = 'quebol:visitor-key'
 
 function randomKey(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {

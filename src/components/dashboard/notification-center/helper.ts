@@ -9,7 +9,7 @@ import { queryKeys } from '@/lib/query/keys'
 import type { Tone } from '@/styles/theme'
 import type { VenueActivity } from '@/types/overview'
 
-const seenKey = (restaurantId: string) => `aahaar.activitySeen.${restaurantId}`
+const seenKey = (restaurantId: string) => `quebol.activitySeen.${restaurantId}`
 
 export const ACTIVITY_ICON = {
   ORDER: ReceiptText,

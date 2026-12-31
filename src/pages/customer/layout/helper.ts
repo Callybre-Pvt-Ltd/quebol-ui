@@ -173,7 +173,7 @@ export function useCustomerLayout() {
       return
     }
 
-    if (sessionStorage.getItem(`aahaar_geo_${query.data.id}`) === 'ok') {
+    if (sessionStorage.getItem(`quebol_geo_${query.data.id}`) === 'ok') {
       return
     }
 
@@ -195,7 +195,7 @@ export function useCustomerLayout() {
         // Give the guest the benefit of the reported accuracy rather than
         // locking someone sitting at the table out of the menu.
         if (dist - (pos.coords.accuracy || 0) <= radius) {
-          sessionStorage.setItem(`aahaar_geo_${query.data!.id}`, 'ok')
+          sessionStorage.setItem(`quebol_geo_${query.data!.id}`, 'ok')
           setGeoState('granted')
         } else {
           setGeoState('out_of_bounds')

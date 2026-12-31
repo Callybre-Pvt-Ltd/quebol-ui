@@ -3,7 +3,7 @@ export interface GuestProfile {
   contactNumber: string | null
 }
 
-const key = (restaurantId: string) => `aahaar.guestProfile.${restaurantId}`
+const key = (restaurantId: string) => `quebol.guestProfile.${restaurantId}`
 
 export const guestProfileStore = {
   get(restaurantId: string): GuestProfile | null {

@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 import type { ComponentType, LazyExoticComponent } from 'react'
 
-const RELOADED_KEY = 'aahaar.chunkReload'
+const RELOADED_KEY = 'quebol.chunkReload'
 
 export type PreloadableComponent = LazyExoticComponent<ComponentType> & {
   preload: () => Promise<void>

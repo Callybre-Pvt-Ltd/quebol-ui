@@ -1,4 +1,4 @@
-const KEY = 'aahaar.restaurantId'
+const KEY = 'quebol.restaurantId'
 
 type Listener = () => void
 const listeners = new Set<Listener>()

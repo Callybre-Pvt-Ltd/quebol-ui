@@ -5,7 +5,7 @@
  * URL is long gone by the time the setup form submits. Storage can be blocked;
  * losing a referral then is acceptable, breaking signup is not.
  */
-const KEY = 'aahaar.referral'
+const KEY = 'quebol.referral'
 const PARAM = 'ref'
 const CODE_PATTERN = /^[A-Z0-9]{4,12}$/
 

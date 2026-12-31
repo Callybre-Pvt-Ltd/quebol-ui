@@ -20,7 +20,7 @@ const DISHES: LucideIcon[] = [Pizza, Soup, Salad, Sandwich, Drumstick, Croissant
 const ROUND_MS = 60_000
 const FALL_MS = 3800
 const WAVE_MS = 15_000
-const BEST_KEY = 'aahaar.wait-game.best'
+const BEST_KEY = 'quebol.wait-game.best'
 
 export type WaitGamePhase = 'idle' | 'playing' | 'result'
 export type DishKind = 'normal' | 'golden' | 'bomb' | 'slow'

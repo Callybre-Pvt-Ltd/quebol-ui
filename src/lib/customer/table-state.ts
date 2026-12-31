@@ -3,7 +3,7 @@ import { guestTokenStore, setActiveGuestVenue } from '@/lib/customer/guest-token
 import { orderAttemptStore } from '@/lib/customer/order-attempt-store'
 import { sessionStore } from '@/lib/customer/session-store'
 
-const cartKey = (restaurantId: string) => `aahaar.cart.${restaurantId}`
+const cartKey = (restaurantId: string) => `quebol.cart.${restaurantId}`
 
 /**
  * Wipe seating-tied cart and open-order pointers once a ticket is closed.

@@ -1,5 +1,5 @@
 /** Where the public site is served. Used for canonical links and share previews. */
-export const SITE_ORIGIN = 'https://aahaar.callybre.com'
+export const SITE_ORIGIN = 'https://quebol.com'
 
 export const ROUTES = {
   signIn: '/dashboard/login',

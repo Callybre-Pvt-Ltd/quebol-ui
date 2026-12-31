@@ -23,7 +23,7 @@ export interface QueuedAction {
   lastError?: string
 }
 
-const DB_NAME = 'aahaar-offline'
+const DB_NAME = 'quebol-offline'
 const DB_VERSION = 1
 const STORE = 'actions'
 

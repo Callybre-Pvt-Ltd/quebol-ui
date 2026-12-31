@@ -1,4 +1,4 @@
-const key = (restaurantId: string) => `aahaar.guestOrder.${restaurantId}`
+const key = (restaurantId: string) => `quebol.guestOrder.${restaurantId}`
 
 export const guestOrderStore = {
   get(restaurantId: string): string | null {

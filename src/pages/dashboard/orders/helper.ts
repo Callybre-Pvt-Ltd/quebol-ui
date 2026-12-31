@@ -63,7 +63,7 @@ export type DateFilter = (typeof DATE_FILTERS)[number]
 export type BoardView = 'board' | 'list'
 
 const PAGE_SIZE = 36
-const VIEW_KEY = 'aahaar.ordersView'
+const VIEW_KEY = 'quebol.ordersView'
 const DAY = 'YYYY-MM-DD'
 const STOPPED: OrderStatus[] = ['REJECTED', 'CANCELLED']
 

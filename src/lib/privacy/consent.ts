@@ -13,8 +13,8 @@
  */
 export type ConsentChoice = 'all' | 'essential'
 
-const KEY = 'aahaar.consent'
-const VISITOR_KEY = 'aahaar:visitor-key'
+const KEY = 'quebol.consent'
+const VISITOR_KEY = 'quebol:visitor-key'
 
 type Listener = () => void
 const listeners = new Set<Listener>()

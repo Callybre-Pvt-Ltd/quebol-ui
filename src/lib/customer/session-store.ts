@@ -11,7 +11,7 @@ export interface StoredCustomerSession {
   named?: boolean
 }
 
-const key = (restaurantId: string) => `aahaar.session.${restaurantId}`
+const key = (restaurantId: string) => `quebol.session.${restaurantId}`
 
 function isExpired(session: StoredCustomerSession) {
   if (!session.expiresAt) return false

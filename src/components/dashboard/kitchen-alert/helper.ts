@@ -68,7 +68,7 @@ export function useKitchenAlerts(restaurantId: string | undefined) {
   const [alert, setAlert] = useState<KitchenAlert | null>(null)
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>('default')
   const [setupHidden, setSetupHidden] = useState(
-    () => sessionStorage.getItem('aahaar.alertSetup') === '1',
+    () => sessionStorage.getItem('quebol.alertSetup') === '1',
   )
   const [setupBusy, setSetupBusy] = useState(false)
   const hideTimer = useRef<number>(0)
@@ -82,7 +82,7 @@ export function useKitchenAlerts(restaurantId: string | undefined) {
   }, [])
 
   const hideSetup = useCallback(() => {
-    sessionStorage.setItem('aahaar.alertSetup', '1')
+    sessionStorage.setItem('quebol.alertSetup', '1')
     setSetupHidden(true)
   }, [])
 

@@ -3,4 +3,4 @@ Disallow: /dashboard
 Disallow: /invite
 Disallow: /api/
 
-Sitemap: https://aahaar.callybre.com/sitemap.xml
+Sitemap: https://quebol.com/sitemap.xml

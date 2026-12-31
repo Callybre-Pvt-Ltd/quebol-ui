@@ -1,11 +1,13 @@
 name: CI
 
+# Checks only. Vercel deploys every push to main to production by itself, and
+# does not wait for these checks.
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,7 +18,7 @@ concurrency:
 
 jobs:
   codecheck:
-    name: Typecheck and lint
+    name: Typecheck, lint and build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -37,11 +39,5 @@ jobs:
       - name: Lint
         run: npm run lint
 
-  deploy-prod:
-    name: Deploy Frontend (Prod)
-    needs: codecheck
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger Vercel Production Build
-        run: curl -X POST "${{ secrets.VERCEL_PROD_DEPLOY_HOOK }}"
+      - name: Build
+        run: npm run build

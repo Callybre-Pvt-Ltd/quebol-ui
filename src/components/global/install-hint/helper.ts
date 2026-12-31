@@ -5,7 +5,7 @@ import { consentStore } from '@/lib/privacy/consent'
 import { installStore } from '@/lib/pwa/install-store'
 import { isIos, isStandalone } from '@/utils/pwa/platform'
 
-const DISMISS_KEY = 'aahaar.installHint'
+const DISMISS_KEY = 'quebol.installHint'
 
 export function useInstallHint() {
   const location = useLocation()

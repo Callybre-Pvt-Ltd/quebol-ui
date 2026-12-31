@@ -2,7 +2,7 @@ import { pendingInvite } from '@/lib/auth/pending-invite'
 import { staffHomePath } from '@/lib/auth/staff-home'
 import type { User } from '@/types/auth'
 
-const KEY = 'aahaar.next'
+const KEY = 'quebol.next'
 
 /**
  * Where to send somebody once they have signed in.

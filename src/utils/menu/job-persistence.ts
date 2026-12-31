@@ -1,7 +1,7 @@
 /** Persist in-flight menu AI/Excel jobs so banners survive closing the site. */
 
-const scanKey = (restaurantId: string) => `aahaar.menuScanJob.${restaurantId}`
-const importKey = (restaurantId: string) => `aahaar.menuImportJob.${restaurantId}`
+const scanKey = (restaurantId: string) => `quebol.menuScanJob.${restaurantId}`
+const importKey = (restaurantId: string) => `quebol.menuImportJob.${restaurantId}`
 
 function read(key: string): string | null {
   try {
@@ -45,7 +45,7 @@ export function writeImportJobId(restaurantId: string, jobId: string | null) {
   write(importKey(restaurantId), jobId)
 }
 
-const draftKey = (restaurantId: string) => `aahaar.menuScanDraft.${restaurantId}`
+const draftKey = (restaurantId: string) => `quebol.menuScanDraft.${restaurantId}`
 
 /** Edits made while reviewing an import, tied to the job they belong to. */
 export function readScanDraft<T>(restaurantId: string, jobId: string): T | null {

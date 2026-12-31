@@ -13,7 +13,7 @@
  * between the scan and typing your name does not send you back to the sticker.
  * It is scoped to the tab and dies with it.
  */
-const key = (slug: string) => `aahaar.scan.${slug}`
+const key = (slug: string) => `quebol.scan.${slug}`
 
 export const scanTokenStore = {
   set(slug: string, token: string) {

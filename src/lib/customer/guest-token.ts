@@ -10,9 +10,9 @@
  * is a token in history, in a referrer header, and in whatever the guest pastes
  * into a chat to show a friend the menu.
  */
-const key = (restaurantId: string) => `aahaar.guest.${restaurantId}`
+const key = (restaurantId: string) => `quebol.guest.${restaurantId}`
 
-const ACTIVE_VENUE_KEY = 'aahaar.guest.active_venue'
+const ACTIVE_VENUE_KEY = 'quebol.guest.active_venue'
 
 let activeRestaurantId: string | null = null
 
@@ -80,7 +80,7 @@ export function currentGuestToken(): string | null {
   try {
     for (let i = 0; i < sessionStorage.length; i++) {
       const storageKey = sessionStorage.key(i)
-      if (storageKey && storageKey.startsWith('aahaar.guest.') && storageKey !== ACTIVE_VENUE_KEY) {
+      if (storageKey && storageKey.startsWith('quebol.guest.') && storageKey !== ACTIVE_VENUE_KEY) {
         const token = sessionStorage.getItem(storageKey)
         if (token) return token
       }

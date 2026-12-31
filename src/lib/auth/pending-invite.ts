@@ -11,7 +11,7 @@
  * ago must not hijack an ordinary sign-in later.
  */
 
-const KEY = 'aahaar.pendingInvite'
+const KEY = 'quebol.pendingInvite'
 /** Long enough for a signup with email verification, short enough to be forgotten. */
 const TTL_MS = 2 * 60 * 60 * 1000
 

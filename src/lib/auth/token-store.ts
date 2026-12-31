@@ -2,9 +2,9 @@ import type { Tokens, User } from '@/types/auth'
 
 import { allowClerkSync } from '@/lib/auth/session-guard'
 
-const ACCESS_KEY = 'aahaar.accessToken'
-const REFRESH_KEY = 'aahaar.refreshToken'
-const USER_KEY = 'aahaar.user'
+const ACCESS_KEY = 'quebol.accessToken'
+const REFRESH_KEY = 'quebol.refreshToken'
+const USER_KEY = 'quebol.user'
 
 export interface AuthSnapshot {
   user: User | null

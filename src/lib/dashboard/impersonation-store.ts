@@ -1,4 +1,4 @@
-const KEY = 'aahaar.impersonation'
+const KEY = 'quebol.impersonation'
 
 /**
  * Points the dashboard at the venue an open support session is for.

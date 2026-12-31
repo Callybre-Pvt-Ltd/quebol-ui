@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 const ROUND_MS = 60_000
 const WAVE_MS = 15_000
-const BEST_KEY = 'aahaar.wait-spice.best'
+const BEST_KEY = 'quebol.wait-spice.best'
 const POP_MS = 700
 
 type SpicePhase = 'idle' | 'playing' | 'result'
