@@ -6,7 +6,8 @@ import { useDashboardContext } from '@/hooks/dashboard/context'
 import { authApi } from '@/lib/api/auth'
 import { queryKeys } from '@/lib/query/keys'
 import { errorMessage } from '@/utils/error-message'
-import type { UserRole } from '@/types/auth'
+import type { PendingInvite, UserRole } from '@/types/auth'
+import { withRow } from '@/utils/rows'
 
 /**
  * Roles an owner can hand out.
@@ -57,7 +58,10 @@ export function useInviteMember(onDone: () => void) {
         },
         restaurantId,
       ),
-    onSuccess: () => {
+    onSuccess: (invite) => {
+      queryClient.setQueryData<PendingInvite[]>(queryKeys.pendingInvites(restaurantId), (rows) =>
+        withRow(rows, invite),
+      )
       void queryClient.invalidateQueries({ queryKey: queryKeys.staff(restaurantId) })
       void queryClient.invalidateQueries({ queryKey: queryKeys.pendingInvites(restaurantId) })
       setForm(EMPTY)

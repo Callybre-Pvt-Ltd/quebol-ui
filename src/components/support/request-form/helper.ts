@@ -8,7 +8,7 @@ import { supportApi } from '@/lib/api/support'
 import { toast } from '@/lib/notify/toast'
 import { queryKeys } from '@/lib/query/keys'
 import { SUPPORT_CATEGORIES } from '@/types/support'
-import type { SupportCategory } from '@/types/support'
+import type { SupportCategory, SupportRequest } from '@/types/support'
 import { errorMessage } from '@/utils/error-message'
 
 const SUBJECT_MIN = 3
@@ -31,7 +31,11 @@ export function useRequestForm(restaurantId: string, onClose: () => void) {
         subject: subject.trim(),
         message: message.trim(),
       }),
-    onSuccess: () => {
+    onSuccess: (sent) => {
+      queryClient.setQueryData<SupportRequest[]>(queryKeys.supportRequests(restaurantId), (rows) => [
+        sent,
+        ...(rows ?? []),
+      ])
       void queryClient.invalidateQueries({ queryKey: queryKeys.supportRequests(restaurantId) })
       toast.success(t('help.form.sent'))
       onClose()

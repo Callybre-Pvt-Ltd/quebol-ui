@@ -11,7 +11,7 @@ const MAX_SUGGESTIONS = 3
 
 /**
  * Suggestions for what is already in the cart, minus anything the diner has
- * added or the kitchen cannot serve now. Owner-configured pairings only: nothing
+ * added or the kitchen cannot serve now. Saved pairings only: nothing
  * is inferred, so a suggestion is always something the kitchen wants to sell
  * together.
  */

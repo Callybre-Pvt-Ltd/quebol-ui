@@ -3,7 +3,6 @@ import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
-import { authApi } from '@/lib/api/auth'
 import { restaurantsApi } from '@/lib/api/restaurants'
 import { useAuth } from '@/lib/auth/use-auth'
 import { adoptUser } from '@/lib/auth/session-sync'
@@ -12,6 +11,7 @@ import { queryKeys } from '@/lib/query/keys'
 import type { Restaurant } from '@/types/restaurant'
 import { errorMessage } from '@/utils/error-message'
 import { clearReferral, readReferral } from '@/utils/referral/ref-store'
+import { withRow } from '@/utils/rows'
 
 interface SetupForm {
   name: string
@@ -35,12 +35,14 @@ export function useSetupPage() {
         venueKind: values.venueKind,
         referralCode: readReferral(),
       }),
-    onSuccess: async (restaurant) => {
+    onSuccess: (restaurant) => {
+      queryClient.setQueryData<Restaurant[]>(queryKeys.restaurants, (rows) =>
+        withRow(rows, restaurant),
+      )
       restaurantStore.set(restaurant.id)
       clearReferral()
-      const me = await authApi.me()
-      adoptUser(queryClient, me)
-      await queryClient.invalidateQueries({ queryKey: queryKeys.restaurants })
+      if (user) adoptUser(queryClient, { ...user, hasRestaurant: true })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.restaurants })
       navigate('/dashboard/menu', { replace: true })
     },
   })

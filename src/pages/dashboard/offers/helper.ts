@@ -9,6 +9,7 @@ import { queryKeys } from '@/lib/query/keys'
 import type { Offer, OfferState } from '@/types/offer'
 import type { Restaurant } from '@/types/restaurant'
 import { errorMessage } from '@/utils/error-message'
+import { withRow, withoutRow } from '@/utils/rows'
 
 export const OFFER_FILTERS = ['ALL', 'LIVE', 'SCHEDULED', 'DRAFT', 'EXPIRED'] as const
 type OfferFilter = 'ALL' | OfferState
@@ -24,17 +25,20 @@ export function useOffersPage({ id: restaurantId, slug }: Restaurant) {
     queryKey: queryKeys.offers(restaurantId),
     queryFn: () => offersApi.list(restaurantId),
   })
-  const refresh = () => {
+  /** Shows the change at once, then checks it against the server. */
+  const settle = (change: (offers: Offer[] | undefined) => Offer[]) => {
+    queryClient.setQueryData<Offer[]>(queryKeys.offers(restaurantId), change)
     void queryClient.invalidateQueries({ queryKey: queryKeys.offers(restaurantId) })
     invalidatePublicVenue(queryClient, slug)
   }
+  const saved = (offer: Offer) => settle((offers) => withRow(offers, offer))
   const onError = (error: unknown) => toast.error(errorMessage(error, t('saveFailed')))
 
   const toggle = useMutation({
     mutationFn: (offer: Offer) =>
       offersApi.update(restaurantId, offer.id, { isActive: !offer.isActive }),
     onSuccess: (offer) => {
-      refresh()
+      saved(offer)
       toast.success(t(offer.isActive ? 'offer.nowOn' : 'offer.nowOff', { name: offer.title }))
     },
     onError,
@@ -42,7 +46,7 @@ export function useOffersPage({ id: restaurantId, slug }: Restaurant) {
   const remove = useMutation({
     mutationFn: (offer: Offer) => offersApi.remove(restaurantId, offer.id),
     onSuccess: (_result, offer) => {
-      refresh()
+      settle((offers) => withoutRow(offers, offer.id))
       setDeleting(null)
       toast.success(t('offer.deleted', { name: offer.title }))
     },
@@ -63,7 +67,7 @@ export function useOffersPage({ id: restaurantId, slug }: Restaurant) {
     editing,
     add: () => setEditing('new'),
     closeEditor: () => setEditing(null),
-    refresh,
+    saved,
     deleting,
     keep: () => setDeleting(null),
     confirmDelete: () => deleting && remove.mutate(deleting),

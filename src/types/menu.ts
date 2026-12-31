@@ -202,5 +202,7 @@ export interface PairingJob {
   jobId: string
   status: 'pending' | 'running' | 'done' | 'error'
   paired: number
+  /** The AI did not answer, so common combinations filled the gaps. */
+  aiFailed: boolean
   error: string | null
 }

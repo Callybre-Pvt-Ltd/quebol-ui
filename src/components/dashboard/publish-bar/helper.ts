@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 
+import { useVenueSync } from '@/hooks/settings/use-venue-update/helper'
 import { restaurantsApi } from '@/lib/api/restaurants'
-import { invalidatePublicVenue } from '@/lib/query/invalidate-public'
 import { queryKeys } from '@/lib/query/keys'
 import { errorMessage } from '@/utils/error-message'
 import type { PublishReadiness } from '@/types/restaurant'
@@ -24,8 +24,8 @@ export function sortBlockers(readiness: PublishReadiness | null): BlockerKey[] {
   return BLOCKER_ORDER.filter((key) => present.has(key))
 }
 
-export function usePublishBar(restaurantId: string, slug?: string) {
-  const queryClient = useQueryClient()
+export function usePublishBar(restaurantId: string) {
+  const sync = useVenueSync()
 
   const readinessQuery = useQuery({
     queryKey: queryKeys.publishReadiness(restaurantId),
@@ -35,14 +35,7 @@ export function usePublishBar(restaurantId: string, slug?: string) {
   const publish = useMutation({
     mutationFn: (isPublished: boolean) =>
       restaurantsApi.setPublished(restaurantId, isPublished),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({
-        queryKey: queryKeys.publishReadiness(restaurantId),
-      })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.restaurants })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.restaurant(restaurantId) })
-      invalidatePublicVenue(queryClient, slug)
-    },
+    onSuccess: sync,
   })
 
   const readiness = readinessQuery.data ?? null

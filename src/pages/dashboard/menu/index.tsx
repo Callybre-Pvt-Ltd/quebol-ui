@@ -141,7 +141,7 @@ function MenuList({ page, restaurant }: { page: MenuPageState; restaurant: Resta
       />
 
       {!restaurant.isPublished && (
-        <PublishBar restaurantId={restaurant.id} slug={restaurant.slug} />
+        <PublishBar restaurantId={restaurant.id} />
       )}
       {page.canScan && <ImportNotice scan={page.scan} onOpen={page.openImport} />}
       {!page.canScan && !page.planLoading && <SheetImport sheet={page.sheet} />}
@@ -149,14 +149,14 @@ function MenuList({ page, restaurant }: { page: MenuPageState; restaurant: Resta
       {pairing.failed && <Notice tone="danger">{t('pairing.failed')}</Notice>}
       {pairing.finished && (
         <Notice
-          tone="success"
+          tone={pairing.aiFailed ? 'warning' : 'success'}
           action={
             <Button size="sm" variant="ghost" onClick={pairing.dismiss}>
               {t('pairing.dismiss')}
             </Button>
           }
         >
-          {t('pairing.done', { count: pairing.paired })}
+          {pairing.aiFailed ? t('pairing.aiFailed') : t('pairing.done', { count: pairing.paired })}
         </Notice>
       )}
 

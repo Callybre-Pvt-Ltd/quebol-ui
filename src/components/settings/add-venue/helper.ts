@@ -3,32 +3,34 @@ import type { FormEvent } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
-import { authApi } from '@/lib/api/auth'
 import { restaurantsApi } from '@/lib/api/restaurants'
-import { tokenStore } from '@/lib/auth/token-store'
+import { adoptUser } from '@/lib/auth/session-sync'
+import { useAuth } from '@/lib/auth/use-auth'
 import { impersonationStore } from '@/lib/dashboard/impersonation-store'
 import { restaurantStore } from '@/lib/dashboard/restaurant-store'
 import { toast } from '@/lib/notify/toast'
 import { queryKeys } from '@/lib/query/keys'
 import type { Restaurant } from '@/types/restaurant'
 import { errorMessage } from '@/utils/error-message'
+import { withRow } from '@/utils/rows'
 
 const KINDS = ['RESTAURANT', 'CAFE', 'HOTEL'] as const
 
 export function useAddVenue(onClose: () => void) {
   const { t } = useTranslation(['settings', 'common'])
   const queryClient = useQueryClient()
+  const { user } = useAuth()
   const [name, setName] = useState('')
   const [venueKind, setVenueKind] = useState<Restaurant['venueKind']>('RESTAURANT')
   const [touched, setTouched] = useState(false)
   const create = useMutation({
     mutationFn: () => restaurantsApi.create({ name: name.trim(), venueKind }),
-    onSuccess: async (created) => {
+    onSuccess: (created) => {
       impersonationStore.clear()
+      queryClient.setQueryData<Restaurant[]>(queryKeys.restaurants, (rows) => withRow(rows, created))
       restaurantStore.set(created.id)
-      tokenStore.setUser(await authApi.me())
-      await queryClient.invalidateQueries({ queryKey: queryKeys.restaurants })
-      await queryClient.invalidateQueries({ queryKey: queryKeys.me })
+      if (user) adoptUser(queryClient, { ...user, hasRestaurant: true })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.restaurants })
       toast.success(t('account.added', { name: created.name }))
       onClose()
     },

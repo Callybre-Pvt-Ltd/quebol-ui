@@ -86,7 +86,7 @@ function OffersBody({ restaurant }: { restaurant: Restaurant }) {
           offer={page.editing === 'new' ? null : page.editing}
           restaurantId={restaurant.id}
           currency={restaurant.currency}
-          onSaved={page.refresh}
+          onSaved={page.saved}
           onClose={page.closeEditor}
         />
       )}

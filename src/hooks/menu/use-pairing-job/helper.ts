@@ -40,6 +40,7 @@ export function usePairingJob(restaurantId: string) {
   useEffect(() => {
     if (status !== 'done') return
     void queryClient.invalidateQueries({ queryKey: queryKeys.dashboardMenu(restaurantId) })
+    void queryClient.invalidateQueries({ queryKey: queryKeys.allUpsells })
   }, [status, restaurantId, queryClient])
 
   return {
@@ -47,6 +48,7 @@ export function usePairingJob(restaurantId: string) {
     running,
     paired: job.data?.paired ?? 0,
     finished: status === 'done',
+    aiFailed: job.data?.aiFailed ?? false,
     failed: status === 'error',
     dismiss: () => setJobId(null),
   }

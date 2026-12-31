@@ -82,6 +82,7 @@ export const queryKeys = {
   quote: (slug: string, basket: string) => ['public', 'quote', slug, basket] as const,
   publicReviewSummary: (slug: string) =>
     ['public', 'reviews', 'summary', slug] as const,
+  allUpsells: ['upsells'] as const,
   upsells: (menuItemId: string) => ['upsells', menuItemId] as const,
   publicUpsells: (slug: string, menuItemId: string) =>
     ['public', 'upsells', slug, menuItemId] as const,

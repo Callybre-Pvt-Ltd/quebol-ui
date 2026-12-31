@@ -4,8 +4,9 @@ import { useTranslation } from 'react-i18next'
 import { SiteFooter } from '@/components/landing/site-footer'
 import { SiteHeader } from '@/components/landing/site-header'
 import { SECTIONS } from '@/constants/site'
+import { CONTACT } from '@/constants/contact'
 
-import { POLICY_UPDATED, PRIVACY_CONTACT, usePolicyShell } from './helper'
+import { POLICY_UPDATED, usePolicyShell } from './helper'
 import { Body, Heading, Intro, Mail, Main, Page, Section, Title, Updated } from './styled'
 
 export interface PolicyShellProps {
@@ -33,7 +34,7 @@ export function PolicyShell({ title, intro, path, children }: PolicyShellProps) 
           <Heading>{t('contactTitle')}</Heading>
           <Body>{t('contactBody')}</Body>
           <Body>
-            <Mail href={`mailto:${PRIVACY_CONTACT}`}>{PRIVACY_CONTACT}</Mail>
+            <Mail href={CONTACT.emailHref}>{CONTACT.email}</Mail>
           </Body>
         </Section>
       </Main>

@@ -20,7 +20,9 @@ import { fallbackPoll, freshFor } from '@/lib/query/cache'
 import { queryKeys } from '@/lib/query/keys'
 import type { OrderStatus } from '@/types/order'
 import type { Restaurant } from '@/types/restaurant'
+import type { WaiterCall } from '@/types/waiter'
 import { errorMessage } from '@/utils/error-message'
+import { withoutRow } from '@/utils/rows'
 
 export const BOARD_FILTERS = [
   'open',
@@ -179,7 +181,10 @@ export function useOrdersPage(restaurant: Restaurant) {
       }
       return waiterApi.ack(restaurantId, callId)
     },
-    onSuccess: () => {
+    onSuccess: (_result, callId) => {
+      queryClient.setQueryData<WaiterCall[]>(queryKeys.waiterCalls(restaurantId), (rows) =>
+        withoutRow(rows, callId),
+      )
       void queryClient.invalidateQueries({ queryKey: queryKeys.waiterCalls(restaurantId) })
       void queryClient.invalidateQueries({ queryKey: queryKeys.tables(restaurantId) })
     },

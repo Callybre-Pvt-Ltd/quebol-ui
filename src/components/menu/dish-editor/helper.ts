@@ -20,7 +20,7 @@ export interface DishEditorProps {
   groups: MenuCategoryGroup[]
   currency: string
   primaryColor: string
-  onSaved: () => void
+  onSaved: (dish: MenuItem) => void
   onDelete: (item: MenuItem) => void
   onClose: () => void
   /** Puts back the history entry a blocked back button took away. */
@@ -79,6 +79,8 @@ export function useDishEditor({
     queryKey: queryKeys.upsells(saved?.id ?? ''),
     queryFn: () => menuApi.getUpsells(saved?.id ?? ''),
     enabled: Boolean(saved),
+    // The AI fills these in a little after a dish is saved.
+    staleTime: 0,
   })
   const upsellIds = savedUpsells.data?.suggestions.map((row) => row.menuItemId) ?? []
 
@@ -118,7 +120,7 @@ export function useDishEditor({
       }
     },
     onSuccess: ({ dish, problems: failed, turnedNonVeg }) => {
-      onSaved()
+      onSaved(dish)
       if (turnedNonVeg) toast.info(t('dish.turnedNonVeg', { name: dish.name }))
       else if (failed.length === 0) toast.success(t('dish.saved', { name: dish.name }))
       if (failed.length === 0) {

@@ -10,12 +10,11 @@ import { Bar, Copy, ErrorText, Hint, Todo } from './styled'
 
 export interface PublishBarProps {
   restaurantId: string
-  slug?: string
 }
 
-export function PublishBar({ restaurantId, slug }: PublishBarProps) {
+export function PublishBar({ restaurantId }: PublishBarProps) {
   const { t } = useTranslation('menuManager')
-  const bar = usePublishBar(restaurantId, slug)
+  const bar = usePublishBar(restaurantId)
 
   if (bar.isLoading) return <Skeleton height="72px" />
   if (bar.isError || !bar.readiness) return <LoadError onRetry={bar.retry} />

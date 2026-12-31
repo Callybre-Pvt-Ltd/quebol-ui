@@ -37,7 +37,7 @@ export function MenuPanels({ page, restaurant, categoryList }: MenuPanelsProps) 
           groups={menu.groups}
           currency={currency}
           primaryColor={primaryColor}
-          onSaved={menu.refresh}
+          onSaved={menu.dishSaved}
           onDelete={(item) => page.setPanel({ kind: 'deleteDish', item })}
           onClose={page.closeDish}
           onStay={page.keepDishOpen}

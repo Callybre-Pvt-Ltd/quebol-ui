@@ -11,12 +11,14 @@ import { tablesApi } from '@/lib/api/tables'
 import { toast } from '@/lib/notify/toast'
 import { fallbackPoll, freshFor } from '@/lib/query/cache'
 import { queryKeys } from '@/lib/query/keys'
+import type { QrCode } from '@/types/qr'
 import type { Restaurant } from '@/types/restaurant'
 import type { FloorTable, TableStatus } from '@/types/table'
 import { errorMessage } from '@/utils/error-message'
+import { withRow, withoutRow } from '@/utils/rows'
 import { printHtml } from '@/utils/orders/print'
 import { codeSheetHtml } from '@/utils/tables/print'
-import { TABLE_STATUSES, groupByArea } from '@/utils/tables/status'
+import { TABLE_STATUSES, groupByArea, tableFromCode } from '@/utils/tables/status'
 
 export type TableFilter = 'all' | TableStatus
 
@@ -59,6 +61,21 @@ export function useTablesPage(restaurant: Restaurant) {
     void queryClient.invalidateQueries({ queryKey: queryKeys.qr(restaurantId) })
     void queryClient.invalidateQueries({ queryKey: queryKeys.publishReadiness(restaurantId) })
   }
+  const showTables = (change: (rows: FloorTable[] | undefined) => FloorTable[]) =>
+    queryClient.setQueryData<FloorTable[]>(queryKeys.tables(restaurantId), change)
+  const showCodes = (change: (rows: QrCode[] | undefined) => QrCode[]) =>
+    queryClient.setQueryData<QrCode[]>(queryKeys.qr(restaurantId), change)
+  /** Puts saved codes on the floor plan at once, then checks with the server. */
+  const saved = (rows: QrCode[]) => {
+    showTables((current) =>
+      rows.reduce<FloorTable[]>(
+        (next, code) => withRow(next, tableFromCode(code, next.find((row) => row.id === code.id))),
+        current ?? [],
+      ),
+    )
+    showCodes((current) => rows.reduce<QrCode[]>(withRow, current ?? []))
+    refresh()
+  }
   const failed = (error: unknown) => toast.error(errorMessage(error))
 
   const release = useMutation({
@@ -66,6 +83,9 @@ export function useTablesPage(restaurant: Restaurant) {
     onSuccess: (_result, table) => {
       toast.success(t('drawer.released', { label: table.label }))
       setAsking(null)
+      showTables((rows) =>
+        withRow(rows, { ...table, status: 'FREE', session: null, waiterCalled: false }),
+      )
       refresh()
     },
     onError: failed,
@@ -76,16 +96,18 @@ export function useTablesPage(restaurant: Restaurant) {
       toast.success(t('drawer.removed', { label: table.label }))
       setAsking(null)
       setOpenId(null)
+      showTables((rows) => withoutRow(rows, table.id))
+      showCodes((rows) => withoutRow(rows, table.id))
       refresh()
     },
     onError: failed,
   })
   const renew = useMutation({
     mutationFn: (table: FloorTable) => qrApi.regenerate(restaurantId, table.id),
-    onSuccess: () => {
+    onSuccess: (code) => {
       toast.success(t('code.renewed'))
       setAsking(null)
-      refresh()
+      saved([code])
     },
     onError: failed,
   })
@@ -115,7 +137,7 @@ export function useTablesPage(restaurant: Restaurant) {
     openAdd: () => setForm({ open: true, table: null }),
     openEdit: () => setForm({ open: true, table: selected }),
     closeForm: () => setForm((current) => ({ ...current, open: false })),
-    formSaved: refresh,
+    formSaved: saved,
     asking,
     ask: setAsking,
     cancelAsk: () => setAsking(null),

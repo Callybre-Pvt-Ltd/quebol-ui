@@ -53,7 +53,9 @@ function nextPath(user: User, current: string, impersonating: boolean): string |
   }
 
   // There is a venue, so none of the holding screens apply any more.
-  if (onPhone || onWaitlist || onSetup || onAccess) return '/dashboard'
+  // A venue just made has a menu to fill, which is also where setup itself goes next.
+  if (onSetup) return '/dashboard/menu'
+  if (onPhone || onWaitlist || onAccess) return '/dashboard'
   if (onAdmin && !user.isSuperAdmin) return '/dashboard'
   return null
 }

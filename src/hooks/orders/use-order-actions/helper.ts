@@ -51,13 +51,19 @@ export function useOrderActions(restaurantId: string) {
       }
       return ordersApi.advance(order.id, target)
     },
-    onMutate: ({ order }) => setBusy(order.id, true),
+    onMutate: ({ order, target }) => {
+      setBusy(order.id, true)
+      if (connection.online) applyOrder(queryClient, restaurantId, { ...order, status: target })
+    },
     onSuccess: (order, { order: before }) => {
       if (order) applyOrder(queryClient, restaurantId, order)
       else toast.info(t('queued', { number: before.orderNumber }))
       refresh()
     },
-    onError: (error, { order }) => onFailure(error, order.id),
+    onError: (error, { order }) => {
+      applyOrder(queryClient, restaurantId, order)
+      onFailure(error, order.id)
+    },
     onSettled: (_data, _error, { order }) => setBusy(order.id, false),
   })
 

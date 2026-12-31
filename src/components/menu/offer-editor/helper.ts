@@ -24,7 +24,7 @@ export interface OfferEditorProps {
   offer: Offer | null
   restaurantId: string
   currency: string
-  onSaved: () => void
+  onSaved: (offer: Offer) => void
   onClose: () => void
 }
 
@@ -50,7 +50,7 @@ export function useOfferEditor({
         : offersApi.create(restaurantId, offerToPayload(form)),
     onSuccess: (saved) => {
       toast.success(t('offer.saved', { name: saved.title }))
-      onSaved()
+      onSaved(saved)
       onClose()
     },
   })

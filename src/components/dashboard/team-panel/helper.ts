@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth/use-auth'
 import { freshFor } from '@/lib/query/cache'
 import { queryKeys } from '@/lib/query/keys'
 import { errorMessage } from '@/utils/error-message'
+import { withoutRow } from '@/utils/rows'
 import type { PendingInvite, StaffMember, UserRole } from '@/types/auth'
 
 /**
@@ -59,9 +60,18 @@ export function useTeamPanel() {
     void queryClient.invalidateQueries({ queryKey: queryKeys.pendingInvites(restaurantId) })
   }
 
+  const showStaff = (change: (rows: StaffMember[] | undefined) => StaffMember[]) =>
+    queryClient.setQueryData<StaffMember[]>(queryKeys.staff(restaurantId), change)
+  const showChange = (id: string, change: Partial<StaffMember>) =>
+    showStaff((rows) => (rows ?? []).map((row) => (row.id === id ? { ...row, ...change } : row)))
+
   const revokeInvite = useMutation({
     mutationFn: (id: string) => authApi.revokeInvite(id, restaurantId),
     onMutate: (id) => setBusyId(id),
+    onSuccess: (_result, id) =>
+      queryClient.setQueryData<PendingInvite[]>(queryKeys.pendingInvites(restaurantId), (rows) =>
+        withoutRow(rows, id),
+      ),
     onSettled: () => {
       setBusyId(null)
       refreshTeam()
@@ -73,8 +83,9 @@ export function useTeamPanel() {
 
   const remove = useMutation({
     mutationFn: (id: string) => authApi.removeStaff(id, restaurantId),
-    onSuccess: () => {
+    onSuccess: (_result, id) => {
       setPendingRemoval(null)
+      showStaff((rows) => withoutRow(rows, id))
       refreshTeam()
     },
   })
@@ -83,6 +94,7 @@ export function useTeamPanel() {
     mutationFn: ({ id, role }: { id: string; role: UserRole }) =>
       authApi.updateStaff(id, { role }, restaurantId),
     onMutate: ({ id }) => setBusyId(id),
+    onSuccess: (_member, { id, role }) => showChange(id, { role }),
     onSettled: () => {
       setBusyId(null)
       refreshTeam()
@@ -108,6 +120,7 @@ export function useTeamPanel() {
     mutationFn: ({ id, isActive }: { id: string; isActive: boolean }) =>
       authApi.updateStaff(id, { isActive }, restaurantId),
     onMutate: ({ id }) => setBusyId(id),
+    onSuccess: (_member, { id, isActive }) => showChange(id, { isActive }),
     onSettled: () => {
       setBusyId(null)
       void queryClient.invalidateQueries({ queryKey: queryKeys.staff(restaurantId) })

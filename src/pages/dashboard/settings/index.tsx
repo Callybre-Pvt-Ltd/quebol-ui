@@ -32,7 +32,7 @@ function SettingsBody({ restaurant }: { restaurant: Restaurant }) {
   return (
     <Page>
       <PageHeader title={t('title')} hint={t('hint')} />
-      <PublishBar restaurantId={restaurant.id} slug={restaurant.slug} />
+      <PublishBar restaurantId={restaurant.id} />
       <Layout>
         <PhonePicker>
           <Select

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 
 import { qrApi } from '@/lib/api/qr'
 import { toast } from '@/lib/notify/toast'
+import type { QrCode } from '@/types/qr'
 import type { Restaurant } from '@/types/restaurant'
 import type { FloorTable } from '@/types/table'
 import { errorMessage } from '@/utils/error-message'
@@ -22,7 +23,7 @@ export interface TableFormProps {
   tables: ReadonlyArray<FloorTable>
   restaurant: Restaurant
   onClose: () => void
-  onSaved: () => void
+  onSaved: (codes: QrCode[]) => void
 }
 
 function nextNumber(tables: ReadonlyArray<FloorTable>): string {
@@ -58,14 +59,14 @@ export function useTableForm({ table, tables, restaurant, onClose, onSaved }: Ta
   const shared = () => ({ seats: seats ? Number(seats) : null, area: area.trim() || null })
 
   const save = useMutation({
-    mutationFn: async () => {
+    mutationFn: async (): Promise<QrCode[]> => {
       if (editing) {
-        await qrApi.update(restaurant.id, table.id, {
+        const updated = await qrApi.update(restaurant.id, table.id, {
           label: shownLabel.trim(),
           ...numbers(number.trim()),
           ...shared(),
         })
-        return { done: 1, total: 1, reason: '' }
+        return [updated]
       }
       const wanted = several
         ? Array.from({ length: Number(count) }, (_, index) => String(Number(number) + index)).filter(
@@ -79,16 +80,14 @@ export function useTableForm({ table, tables, restaurant, onClose, onSaved }: Ta
         ...shared(),
       }))
       if (payloads.length === 1) {
-        await qrApi.create(restaurant.id, payloads[0])
-        return { done: 1, total: 1 }
+        return [await qrApi.create(restaurant.id, payloads[0])]
       }
-      const created = await qrApi.createBatch(restaurant.id, payloads)
-      return { done: created.length, total: payloads.length }
+      return qrApi.createBatch(restaurant.id, payloads)
     },
-    onSuccess: ({ done }) => {
-      onSaved()
+    onSuccess: (codes) => {
+      onSaved(codes)
       onClose()
-      toast.success(editing ? t('form.saved') : t('form.added', { count: done }))
+      toast.success(editing ? t('form.saved') : t('form.added', { count: codes.length }))
     },
   })
 

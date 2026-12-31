@@ -60,7 +60,7 @@ function HomeBody({ restaurant }: { restaurant: Restaurant }) {
         }
       />
 
-      {!restaurant.isPublished && <PublishBar restaurantId={restaurant.id} slug={restaurant.slug} />}
+      {!restaurant.isPublished && <PublishBar restaurantId={restaurant.id} />}
       {page.stopped && (
         <Notice
           tone="warning"

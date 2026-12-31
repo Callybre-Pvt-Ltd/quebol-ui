@@ -12,6 +12,7 @@ import type { BulkItemsPayload, Menu, MenuCategoryGroup, MenuItem } from '@/type
 import type { Restaurant } from '@/types/restaurant'
 import { errorMessage } from '@/utils/error-message'
 import { arrangeMenu } from '@/utils/menu/dish-filters'
+import { withBulk, withCategory, withDish } from '@/utils/menu/menu-cache'
 
 type QuickPatch = Partial<Pick<MenuItemPayload, 'isAvailable' | 'isFeatured' | 'basePrice'>>
 
@@ -49,13 +50,17 @@ export function useMenu(restaurant: Restaurant) {
     },
   }
   const show = async (change: (groups: MenuCategoryGroup[]) => MenuCategoryGroup[]) => {
-    await queryClient.cancelQueries({ queryKey: menuKey })
     const before = queryClient.getQueryData<Menu>(menuKey)
+    // A first load still on its way has nothing to clash with, so it is left to land.
+    if (before) await queryClient.cancelQueries({ queryKey: menuKey })
     if (before) {
       queryClient.setQueryData<Menu>(menuKey, { ...before, categories: change(before.categories) })
     }
     return { before }
   }
+  /** Shows what the server just confirmed, then checks the rest in the background. */
+  const settle = (change: (groups: MenuCategoryGroup[]) => MenuCategoryGroup[]) =>
+    void show(change).then(refresh)
   const undo = (error: unknown, context: { before?: Menu } | undefined) => {
     if (context?.before) queryClient.setQueryData(menuKey, context.before)
     toast.error(errorMessage(error, t('saveFailed')))
@@ -115,20 +120,23 @@ export function useMenu(restaurant: Restaurant) {
   const saveCategory = useMutation({
     mutationFn: ({ id, ...payload }: CreateCategoryPayload & { id: string | null }) =>
       id ? menuApi.updateCategory(id, payload) : menuApi.createCategory(restaurantId, payload),
-    onSuccess: refresh,
+    onSuccess: (category) => settle((rows) => withCategory(rows, category)),
   })
 
   const deleteCategory = useMutation({
     mutationFn: (id: string) => menuApi.deleteCategory(restaurantId, id),
-    onSuccess: refresh,
+    onSuccess: (_result, id) => settle((rows) => rows.filter((group) => group.id !== id)),
     onError: (error) => toast.error(errorMessage(error, t('saveFailed'))),
   })
 
   const bulk = useMutation({
     mutationFn: (payload: BulkItemsPayload) => menuApi.bulkItems(restaurantId, payload),
-    // A long list goes in several requests, so an error can follow a part that saved.
-    onSettled: refresh,
-    onError: (error) => toast.error(errorMessage(error, t('saveFailed'))),
+    onSuccess: (_updated, payload) => settle((rows) => withBulk(rows, payload)),
+    onError: (error) => {
+      // A long list goes in several requests, so an error can follow a part that saved.
+      refresh()
+      toast.error(errorMessage(error, t('saveFailed')))
+    },
   })
 
   return {
@@ -136,6 +144,7 @@ export function useMenu(restaurant: Restaurant) {
     groups,
     dishes,
     refresh,
+    dishSaved: (dish: MenuItem) => settle((rows) => withDish(rows, dish)),
     patchDish: patchDish.mutate,
     reorderDishes: reorderDishes.mutate,
     reorderCategories: reorderCategories.mutate,

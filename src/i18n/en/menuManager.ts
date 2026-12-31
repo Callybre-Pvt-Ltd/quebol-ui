@@ -183,7 +183,7 @@ export const menuManager = {
   upsell: {
     title: 'Goes well with',
     hint: 'Up to 4 dishes to suggest when a guest orders this one.',
-    hintNew: 'Up to 4 dishes to suggest with this one. Leave it empty and we pick some for you.',
+    hintNew: 'Up to 4 dishes to suggest with this one. Leave it empty and AI picks some for you.',
     none: 'Add more dishes to the menu to suggest them here.',
     add: 'Add a dish',
     limit: 'That is all {{count}}',
@@ -263,14 +263,16 @@ export const menuManager = {
   },
   more: {
     label: 'More menu actions',
-    pair: 'Suggest pairings for all dishes',
+    pair: 'Suggest pairings with AI',
     select: 'Select dishes',
   },
   pairing: {
-    running: 'Working out which dishes go together. You can keep working.',
+    running: 'AI is working out which dishes go together. You can keep working.',
     failed: 'The pairings could not be worked out. Try again later.',
-    done_one: 'Suggestions added to {{count}} dish.',
-    done_other: 'Suggestions added to {{count}} dishes.',
+    done_zero: 'No new suggestions. Dishes you paired yourself were left as they are.',
+    done_one: 'Suggestions saved for {{count}} dish. Pairs you chose yourself are unchanged.',
+    done_other: 'Suggestions saved for {{count}} dishes. Pairs you chose yourself are unchanged.',
+    aiFailed: 'The AI did not answer for every dish. Dishes with no suggestions got common combinations. Try again later.',
     dismiss: 'Dismiss',
   },
   preview: {
