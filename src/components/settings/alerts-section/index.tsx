@@ -10,7 +10,7 @@ import { Note, Row, Stack, Steps } from './styled'
 
 export function AlertsSection({ restaurantId }: { restaurantId: string }) {
   const { t, ...section } = useAlertsSection(restaurantId)
-  const on = section.permission === 'granted'
+  const on = section.alertsOn
 
   return (
     <Stack>

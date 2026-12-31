@@ -11,7 +11,7 @@ export const Wrap = styled.header`
   min-width: 0;
 
   ${({ theme }) => theme.media.md} {
-    flex-direction: row;
+    flex-flow: row wrap;
     align-items: flex-end;
     justify-content: space-between;
     gap: ${spacing.md} ${spacing.xl};
@@ -22,6 +22,10 @@ export const Copy = styled.div`
   display: grid;
   gap: 2px;
   min-width: 0;
+
+  ${({ theme }) => theme.media.md} {
+    flex: 1 1 240px;
+  }
 `
 
 export const Title = styled.h1`
@@ -63,6 +67,7 @@ export const Actions = styled.div`
   }
 
   ${({ theme }) => theme.media.md} {
+    flex: 0 0 auto;
     flex-wrap: wrap;
     width: auto;
     gap: ${spacing.sm};

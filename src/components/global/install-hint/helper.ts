@@ -5,6 +5,9 @@ import { consentStore } from '@/lib/privacy/consent'
 import { installStore } from '@/lib/pwa/install-store'
 import { isIos, isStandalone } from '@/utils/pwa/platform'
 
+/** What already sits at the bottom of the screen underneath the banner. */
+export type InstallPlace = 'page' | 'dashboard' | 'guest'
+
 const DISMISS_KEY = 'quebol.installHint'
 
 export function useInstallHint() {
@@ -43,13 +46,16 @@ export function useInstallHint() {
   // One question at a time: both cards sit in the same corner of a phone.
   const visible =
     consent !== null && !hidden && !standalone && (Boolean(deferred) || iosHint)
-  const lifted =
-    location.pathname.startsWith('/dashboard') || location.pathname.startsWith('/r/')
+  const place: InstallPlace = location.pathname.startsWith('/dashboard')
+    ? 'dashboard'
+    : location.pathname.startsWith('/r/')
+      ? 'guest'
+      : 'page'
 
   return {
     visible,
     iosHint: iosHint && !deferred,
-    lifted,
+    place,
     canInstall: Boolean(deferred),
     dismiss,
     install,

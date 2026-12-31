@@ -9,12 +9,15 @@ import {
 } from '@/utils/menu/dish-filters'
 import type { DishFilters } from '@/utils/menu/dish-filters'
 
+const COMPACT_KEY = 'quebol.menuCompact'
+
 /** Which category is open, what the list is narrowed to and which dishes are ticked. */
 export function useDishBrowser(groups: MenuCategoryGroup[]) {
   const [categoryId, setCategoryId] = useState<string | null>(null)
   const [filters, setFilters] = useState<DishFilters>(NO_FILTERS)
   const [ticked, setTicked] = useState<ReadonlySet<string>>(() => new Set())
   const [selecting, setSelecting] = useState(false)
+  const [compact, setCompact] = useState(() => localStorage.getItem(COMPACT_KEY) === '1')
 
   // A deleted category must not leave the list pointing at nothing.
   const openId = groups.some((group) => group.id === categoryId) ? categoryId : null
@@ -75,6 +78,11 @@ export function useDishBrowser(groups: MenuCategoryGroup[]) {
     /** Phones hide the tick boxes until asked for them. */
     selecting: selecting || selectedIds.length > 0,
     startSelecting: () => setSelecting(true),
+    compact,
+    setCompact: (next: boolean) => {
+      localStorage.setItem(COMPACT_KEY, next ? '1' : '0')
+      setCompact(next)
+    },
   }
 }
 

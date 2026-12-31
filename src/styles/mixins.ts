@@ -103,7 +103,7 @@ export const popIn = keyframes`
 export const controlSurface = css`
   background: ${palette.white};
   border: 1px solid ${palette.lineStrong};
-  border-radius: ${radii.md};
+  border-radius: ${radii.sm};
   color: ${palette.ink};
   transition:
     border-color ${transitions.fast},

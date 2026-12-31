@@ -2,9 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
 
+import { AccountAvatar } from '@/components/dashboard/account-avatar'
 import { ClerkUserButton } from '@/components/dashboard/clerk-user-button'
 import { LogoutButton } from '@/components/dashboard/logout-confirm'
-import { Avatar } from '@/components/global/avatar'
 import { Popover } from '@/components/global/popover'
 import { preloadRoute } from '@/routes'
 import type { User } from '@/types/auth'
@@ -25,7 +25,7 @@ export function ProfileMenu({ user, roleLabel, links }: { user: User; roleLabel:
       width="264px"
       trigger={(props) => (
         <Trigger type="button" aria-label={t('account')} {...props}>
-          <Avatar name={user.fullName || user.email} />
+          <AccountAvatar name={user.fullName || user.email} />
         </Trigger>
       )}
     >

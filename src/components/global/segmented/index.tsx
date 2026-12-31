@@ -21,6 +21,8 @@ export interface SegmentedProps<T extends string> {
   variant?: 'segment' | 'tabs'
   /** Force compact dropdown on mobile (defaults to true for tabs or 3+ options). */
   mobileDropdown?: boolean
+  /** Shows only the icons. The labels stay for screen readers and as tooltips. */
+  iconOnly?: boolean
 }
 
 export function Segmented<T extends string>({
@@ -30,6 +32,7 @@ export function Segmented<T extends string>({
   onChange,
   variant = 'segment',
   mobileDropdown,
+  iconOnly = false,
 }: SegmentedProps<T>) {
   const useDropdown = mobileDropdown ?? (variant === 'tabs' || options.length >= 3)
 
@@ -50,12 +53,14 @@ export function Segmented<T extends string>({
             role="tab"
             aria-selected={active}
             tabIndex={active ? 0 : -1}
+            aria-label={iconOnly ? option.label : undefined}
+            title={iconOnly ? option.label : undefined}
             $active={active}
             $variant={variant}
             onClick={() => onChange(option.value)}
           >
             {Icon && <Icon aria-hidden />}
-            {option.label}
+            {!iconOnly && option.label}
             {option.count !== undefined && <Count $active={active}>{option.count}</Count>}
           </Item>
         )

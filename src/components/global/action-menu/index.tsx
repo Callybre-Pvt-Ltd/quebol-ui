@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Spinner } from '@/components/global/button/styled'
 import { IconButton } from '@/components/global/icon-button'
+import type { IconButtonSize, IconButtonTone } from '@/components/global/icon-button/styled'
 
 import { useActionBox, useActionMenuLayer } from './helper'
 import type { ActionMenuItem } from './helper'
@@ -17,6 +18,8 @@ export function ActionMenu({
   disabled,
   loading,
   triggerIcon,
+  tone = 'default',
+  size = 'sm',
   onPick,
 }: {
   label?: string
@@ -26,6 +29,9 @@ export function ActionMenu({
   loading?: boolean
   /** Replaces the three dots when the menu is about one thing. */
   triggerIcon?: ReactNode
+  /** Ghost drops the frame, for menus repeated down a list. */
+  tone?: IconButtonTone
+  size?: IconButtonSize
   onPick: (id: string) => void
 }) {
   const { t } = useTranslation('dashboard')
@@ -41,8 +47,8 @@ export function ActionMenu({
     <Wrap ref={wrapRef}>
       <IconButton
         type="button"
-        size="sm"
-        tone="default"
+        size={size}
+        tone={tone}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         label={loading ? t('admin.working') : (label ?? t('admin.more'))}

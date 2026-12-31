@@ -8,6 +8,7 @@ import type { BulkChoice } from '@/components/menu/bulk-bar/helper'
 import type { NamedCategory } from '@/components/menu/category-list/helper'
 import type { CategoryDraft } from '@/components/menu/category-modal/helper'
 import type { DishAction, DishRowHandlers } from '@/components/menu/dish-row/helper'
+import { usePageCrumb } from '@/hooks/dashboard/use-page-crumb/helper'
 import { usePlatformStatus } from '@/hooks/global/use-platform-status/helper'
 import { useDishBrowser } from '@/hooks/menu/use-dish-browser/helper'
 import { useMenu } from '@/hooks/menu/use-menu/helper'
@@ -60,6 +61,10 @@ export function useMenuPage(restaurant: Restaurant) {
     queryFn: () => subscriptionsApi.get(restaurantId),
   })
   const canScan = features.aiMenuScan && Boolean(plan.data?.features.includes('MENU_SCAN'))
+
+  const importing = params.get('view') === 'import' && canScan
+  const openGroup = menu.groups.find((group) => group.id === browser.categoryId)
+  usePageCrumb(importing ? t('import.title') : (openGroup?.name ?? t('category.all')))
 
   const setParam = useCallback(
     (key: string, value: string | null, replace = false) =>
@@ -159,7 +164,7 @@ export function useMenuPage(restaurant: Restaurant) {
     canScan,
     planLoading: plan.isLoading,
     readsPhotos: plan.data?.menuScanEnabled ?? true,
-    importing: params.get('view') === 'import' && canScan,
+    importing,
     openImport: () => setParam('view', 'import'),
     closeImport: () => setParam('view', null),
     finishImport: () => {

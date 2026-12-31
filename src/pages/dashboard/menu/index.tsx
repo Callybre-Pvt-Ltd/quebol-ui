@@ -1,9 +1,10 @@
-import { Eye, FolderPlus, Plus, SearchX, SlidersHorizontal, Upload, UtensilsCrossed } from 'lucide-react'
+import { Eye, Plus, SearchX, SlidersHorizontal, Upload } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { PublishBar } from '@/components/dashboard/publish-bar'
 import { VenueScreen } from '@/components/dashboard/venue-screen'
 import { ActionMenu } from '@/components/global/action-menu'
+import { Badge } from '@/components/global/badge'
 import { Button } from '@/components/global/button'
 import { EmptyState } from '@/components/global/empty-state'
 import { LoadError } from '@/components/global/load-error'
@@ -18,12 +19,13 @@ import { DishToolbar } from '@/components/menu/dish-toolbar'
 import { ImportNotice } from '@/components/menu/import-notice'
 import { ImportView } from '@/components/menu/import-view'
 import { MenuPanels } from '@/components/menu/menu-panels'
+import { MenuStart } from '@/components/menu/menu-start'
 import { SheetImport } from '@/components/menu/sheet-import'
 import type { Restaurant } from '@/types/restaurant'
 
 import { useMenuPage } from './helper'
 import type { MenuPageState } from './helper'
-import { ChipLine, Columns, Page, Rail } from './styled'
+import { ChipLine, Columns, Page, Rail, RailHead, WideOnly } from './styled'
 
 export function MenuManagerPage() {
   return (
@@ -101,22 +103,33 @@ function MenuList({ page, restaurant }: { page: MenuPageState; restaurant: Resta
         hint={t('hint')}
         actions={
           <>
-            <ActionMenu label={t('more.label')} items={page.moreActions} onPick={page.pickMore} />
+            <ActionMenu
+              size="md"
+              label={t('more.label')}
+              items={page.moreActions}
+              onPick={page.pickMore}
+            />
             <Button
-              size="sm"
               variant="outline"
               leftIcon={<Eye aria-hidden />}
               onClick={() => page.setPanel({ kind: 'preview' })}
             >
-              {t('preview.action')}
+              <WideOnly>{t('preview.action')}</WideOnly>
             </Button>
             {page.canScan && (
-              <Button size="sm" variant="outline" leftIcon={<Upload aria-hidden />} onClick={page.openImport}>
+              <Button
+                variant="outline"
+                leftIcon={
+                  <WideOnly>
+                    <Upload aria-hidden />
+                  </WideOnly>
+                }
+                onClick={page.openImport}
+              >
                 {t('import.action')}
               </Button>
             )}
             <Button
-              size="sm"
               leftIcon={<Plus aria-hidden />}
               disabled={!page.canAddDish}
               onClick={() => page.addDish()}
@@ -149,9 +162,13 @@ function MenuList({ page, restaurant }: { page: MenuPageState; restaurant: Resta
 
       <Columns>
         <Rail>
+          <RailHead>
+            <h2>{t('category.title')}</h2>
+            <Badge>{menu.groups.length}</Badge>
+          </RailHead>
           <CategoryList {...categoryList} />
           <Button
-            size="sm"
+            fullWidth
             variant="ghost"
             leftIcon={<Plus aria-hidden />}
             onClick={page.newCategory}
@@ -176,23 +193,18 @@ function MenuList({ page, restaurant }: { page: MenuPageState; restaurant: Resta
             </Button>
           </ChipLine>
           {hasDishes && <DishToolbar browser={browser} />}
-          {menu.groups.length === 0 && (
-            <EmptyState
-              icon={FolderPlus}
-              title={t('empty.categories')}
-              hint={t('empty.categoriesHint')}
-              action={<Button onClick={page.newCategory}>{t('category.add')}</Button>}
+          {!hasDishes && (
+            <MenuStart
+              hasCategories={menu.groups.length > 0}
+              canAddDish={page.canAddDish}
+              canImport={page.canScan}
+              readsPhotos={page.readsPhotos}
+              onAddCategory={page.newCategory}
+              onAddDish={() => page.addDish()}
+              onImport={page.openImport}
             />
           )}
-          {menu.groups.length > 0 && !hasDishes && (
-            <EmptyState
-              bare
-              icon={UtensilsCrossed}
-              title={t('empty.dishes')}
-              hint={t('empty.dishesHint')}
-            />
-          )}
-          {browser.filtering && browser.sections.length === 0 ? (
+          {hasDishes && browser.filtering && browser.sections.length === 0 && (
             <EmptyState
               icon={SearchX}
               title={t('empty.search')}
@@ -203,7 +215,8 @@ function MenuList({ page, restaurant }: { page: MenuPageState; restaurant: Resta
                 </Button>
               }
             />
-          ) : (
+          )}
+          {hasDishes && browser.sections.length > 0 && (
             <DishList
               browser={browser}
               currency={restaurant.currency}

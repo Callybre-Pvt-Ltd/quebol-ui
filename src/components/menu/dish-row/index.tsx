@@ -31,7 +31,7 @@ import {
 } from './styled'
 
 export const DishRow = memo(function DishRow(props: DishRowProps) {
-  const { item, currency, selected, selecting, dragging, reorder, handlers } = props
+  const { item, currency, selected, selecting, compact, dragging, reorder, handlers } = props
   const { t } = useTranslation(['menuManager', 'common'])
   const hours =
     item.availableFrom && item.availableUntil
@@ -39,7 +39,7 @@ export const DishRow = memo(function DishRow(props: DishRowProps) {
       : null
 
   return (
-    <Row data-reorder-id={item.id} $selected={selected} $dragging={dragging}>
+    <Row data-reorder-id={item.id} $selected={selected} $dragging={dragging} $compact={compact}>
       <HandleSlot>
         {reorder && (
           <DragHandle label={t('dish.reorder', { name: item.name })} reorder={reorder} />
@@ -53,7 +53,7 @@ export const DishRow = memo(function DishRow(props: DishRowProps) {
           onChange={() => handlers.toggle(item.id)}
         />
       </TickSlot>
-      <Thumb aria-hidden $faded={!item.isAvailable}>
+      <Thumb aria-hidden $faded={!item.isAvailable} $compact={compact}>
         {item.imageUrl ? (
           <img src={item.imageUrl} alt="" loading="lazy" />
         ) : (
@@ -62,6 +62,7 @@ export const DishRow = memo(function DishRow(props: DishRowProps) {
       </Thumb>
       <Copy
         type="button"
+        $compact={compact}
         aria-label={t('dish.editFor', { name: item.name })}
         onClick={() => handlers.open(item.id)}
       >
@@ -69,7 +70,7 @@ export const DishRow = memo(function DishRow(props: DishRowProps) {
           <VegMark veg={item.isVegetarian} size={14} />
           <Name $faded={!item.isAvailable}>{item.name}</Name>
         </NameLine>
-        {item.description && <Desc>{item.description}</Desc>}
+        {item.description && <Desc $compact={compact}>{item.description}</Desc>}
       </Copy>
       <Tags>
         {!item.isAvailable && <Badge tone="danger">{t('dish.soldOut')}</Badge>}

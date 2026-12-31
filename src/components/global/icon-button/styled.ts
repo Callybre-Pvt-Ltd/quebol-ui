@@ -55,7 +55,7 @@ export const StyledIconButton = styled.button<Props>`
   width: ${({ $size }) => ($size === 'sm' ? '32px' : '34px')};
   height: ${({ $size }) => ($size === 'sm' ? '32px' : '34px')};
   border: 1px solid ${palette.lineStrong};
-  border-radius: ${({ theme }) => theme.radii.md};
+  border-radius: ${({ theme }) => theme.radii.sm};
   ${({ $tone }) => tones[$tone]};
   ${neoPressable};
   ${focusRing};

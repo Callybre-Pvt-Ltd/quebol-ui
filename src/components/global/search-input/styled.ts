@@ -31,7 +31,7 @@ export const Wrap = styled.div<{ $listening?: boolean }>`
   padding: 0 ${spacing.sm} 0 ${spacing.md};
   background: ${palette.white};
   border: 1px solid ${({ $listening }) => ($listening ? brandVar.primary : palette.lineStrong)};
-  border-radius: ${radii.md};
+  border-radius: ${radii.sm};
   transition:
     border-color ${transitions.fast},
     box-shadow ${transitions.fast};

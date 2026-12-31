@@ -2,13 +2,19 @@ import styled from 'styled-components'
 
 import { fontSizes, fontWeights, palette, radii, shadows, spacing } from '@/styles/theme'
 
-export const Banner = styled.div<{ $lifted?: boolean }>`
+import type { InstallPlace } from './helper'
+
+const clearance: Record<InstallPlace, string> = {
+  page: spacing.md,
+  dashboard: '72px',
+  guest: '88px',
+}
+
+export const Banner = styled.div<{ $place: InstallPlace }>`
   position: fixed;
   left: ${spacing.md};
   right: ${spacing.md};
-  bottom: calc(
-    ${({ $lifted }) => ($lifted ? '88px' : spacing.md)} + env(safe-area-inset-bottom, 0px)
-  );
+  bottom: calc(${({ $place }) => clearance[$place]} + env(safe-area-inset-bottom, 0px));
   z-index: ${({ theme }) => theme.zIndex.toast};
   display: grid;
   gap: ${spacing.md};
@@ -22,6 +28,14 @@ export const Banner = styled.div<{ $lifted?: boolean }>`
     left: auto;
     right: ${spacing.xl};
     width: min(360px, calc(100vw - 40px));
+  }
+
+  ${({ theme }) => theme.media.md} {
+    bottom: ${({ $place }) => ($place === 'guest' ? clearance.guest : spacing.xl)};
+  }
+
+  body:has([data-alert-setup]) & {
+    display: none;
   }
 `
 

@@ -1,10 +1,18 @@
 import { initials } from './helper'
-import { Circle } from './styled'
+import { Circle, Photo } from './styled'
 
-export function Avatar({ name, size = 32 }: { name: string; size?: number }) {
+export interface AvatarProps {
+  name: string
+  size?: number
+  /** Sits over the initials, so they show while it loads and if it fails. */
+  src?: string
+}
+
+export function Avatar({ name, size = 32, src }: AvatarProps) {
   return (
     <Circle $size={size} aria-hidden>
       {initials(name)}
+      {src && <Photo src={src} alt="" />}
     </Circle>
   )
 }

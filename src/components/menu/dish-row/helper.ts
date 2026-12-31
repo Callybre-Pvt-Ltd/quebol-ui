@@ -20,6 +20,7 @@ export interface DishRowProps {
   currency: string
   selected: boolean
   selecting: boolean
+  compact: boolean
   dragging: boolean
   /** Null when the list is filtered or sorted, where a position means nothing. */
   reorder: ReorderHandlers | null

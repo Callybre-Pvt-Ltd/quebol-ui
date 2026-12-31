@@ -138,7 +138,7 @@ export const dashboard = {
     reviewFallback: 'New rating',
     dismiss: 'Dismiss',
     enableTitle: 'Hear new tickets',
-    enableBody: 'Turn on alerts so this phone chimes when an order, rating, or waiter call arrives.',
+    enableBody: 'Turn on alerts so this device chimes when an order, rating, or waiter call arrives.',
     enable: 'Turn on alerts',
     later: 'Later',
   },

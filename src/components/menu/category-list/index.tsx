@@ -6,7 +6,7 @@ import { DragHandle } from '@/components/menu/drag-handle'
 
 import { useCategoryList } from './helper'
 import type { CategoryListProps } from './helper'
-import { All, Count, List, Name, Open, Row } from './styled'
+import { ActionSlot, All, Count, List, Name, Open, Row } from './styled'
 
 /** The menu's sections, in order. Used as the desktop rail and in the phone sheet. */
 export function CategoryList(props: CategoryListProps) {
@@ -22,7 +22,7 @@ export function CategoryList(props: CategoryListProps) {
         onClick={() => props.onOpen(null)}
       >
         <Name>{t('category.all')}</Name>
-        <Count>{list.total}</Count>
+        <Count $active={props.activeId === null}>{list.total}</Count>
       </All>
       <List data-reorder-list>
         {list.rows.map(({ group, actions, onPick }) => {
@@ -45,15 +45,18 @@ export function CategoryList(props: CategoryListProps) {
                 aria-current={active}
                 onClick={() => props.onOpen(group.id)}
               >
-                <Name>{group.name}</Name>
+                <Name title={group.name}>{group.name}</Name>
                 {hidden && <EyeOff role="img" aria-label={t('category.hiddenTag')} />}
-                <Count>{group.items.length}</Count>
+                <Count $active={active}>{group.items.length}</Count>
               </Open>
-              <ActionMenu
-                label={t('category.actions', { name: group.name })}
-                items={actions}
-                onPick={onPick}
-              />
+              <ActionSlot>
+                <ActionMenu
+                  tone="ghost"
+                  label={t('category.actions', { name: group.name })}
+                  items={actions}
+                  onPick={onPick}
+                />
+              </ActionSlot>
             </Row>
           )
         })}

@@ -6,6 +6,7 @@ export const settings = {
     profile: 'Business profile',
     hours: 'Opening hours',
     ordering: 'Ordering',
+    parcel: 'Parcel orders',
     charges: 'Taxes and payment',
     location: 'Location',
     branding: 'Branding',
@@ -203,6 +204,8 @@ export const settings = {
     disable: 'Turn off',
     enabled: 'This device will ring for new orders.',
     denied: 'Notifications are blocked. Allow them for QUEBOL in your browser settings, then try again.',
+    tabOnly:
+      'Alerts ring while QUEBOL is open, but this browser blocked them for when it is closed. In Brave, turn on "Use Google services for push messaging" under Privacy and security, restart Brave, then try again.',
     needInstall: 'On iPhone, add QUEBOL to the home screen first and open it from there.',
     stepsTitle: 'Add QUEBOL to this device',
     stepShare: 'Tap the Share button at the bottom of Safari.',

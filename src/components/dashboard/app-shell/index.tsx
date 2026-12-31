@@ -1,5 +1,6 @@
 import { ChevronRight, Ellipsis, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { Fragment } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -16,6 +17,7 @@ import type { BrandPalette } from '@/utils/theme/brand-palette'
 import { isItemActive, useAppShell } from './helper'
 import type { ShellNavGroup, ShellNavItem } from './helper'
 import {
+  ActionColours,
   BottomNav,
   BottomLink,
   Brand,
@@ -96,6 +98,7 @@ export function AppShell({
 
   return (
     <Shell $brand={brand}>
+      <ActionColours $brand={brand} />
       <Sidebar $collapsed={shell.collapsed}>
         <SidebarHead $collapsed={shell.collapsed}>
           <Brand to={homeTo} aria-label={t('common:appName')}>
@@ -172,13 +175,12 @@ export function AppShell({
             onClick={shell.toggleSidebar}
           />
           <Crumbs aria-label={t('common:actions.breadcrumbs')}>
-            {shell.activeGroupLabel && (
-              <>
-                <Crumb>{shell.activeGroupLabel}</Crumb>
-                <ChevronRight aria-hidden />
-              </>
-            )}
-            <Crumb $current>{shell.activeLabel}</Crumb>
+            {shell.crumbs.map((label, index) => (
+              <Fragment key={label}>
+                {index > 0 && <ChevronRight aria-hidden />}
+                <Crumb $current={index === shell.crumbs.length - 1}>{label}</Crumb>
+              </Fragment>
+            ))}
           </Crumbs>
           <MobileTitle>
             <Link to={homeTo} aria-label={t('common:appName')}>

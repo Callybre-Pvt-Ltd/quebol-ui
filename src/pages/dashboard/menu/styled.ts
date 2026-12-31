@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 
-import { spacing } from '@/styles/theme'
+import { neoSurface, visuallyHidden } from '@/styles/mixins'
+import { breakpoints, fontSizes, fontWeights, shadows, spacing } from '@/styles/theme'
 
 export const Page = styled.div`
   display: grid;
@@ -18,11 +19,11 @@ export const Columns = styled.div`
   min-width: 0;
 
   ${({ theme }) => theme.media.lg} {
-    grid-template-columns: 224px minmax(0, 1fr);
+    grid-template-columns: 260px minmax(0, 1fr);
   }
 
   ${({ theme }) => theme.media.xl} {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 280px minmax(0, 1fr);
     gap: ${spacing.xl};
   }
 `
@@ -31,16 +32,35 @@ export const Rail = styled.aside`
   display: none;
 
   ${({ theme }) => theme.media.lg} {
+    ${neoSurface()};
     position: sticky;
     top: 0;
     display: grid;
-    justify-items: start;
-    gap: ${spacing.sm};
+    gap: ${spacing.xs};
     min-width: 0;
+    padding: ${spacing.sm};
+    box-shadow: ${shadows.sm};
+  }
+`
 
-    > nav {
-      width: 100%;
-    }
+export const RailHead = styled.header`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${spacing.sm};
+  padding: ${spacing.xs} ${spacing.sm} ${spacing.xs} ${spacing.md};
+
+  h2 {
+    font-size: ${fontSizes.bodySm};
+    font-weight: ${fontWeights.semibold};
+  }
+`
+
+export const WideOnly = styled.span`
+  display: inline-flex;
+
+  @media (max-width: ${breakpoints.sm - 1}px) {
+    ${visuallyHidden};
   }
 `
 

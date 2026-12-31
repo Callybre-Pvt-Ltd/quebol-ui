@@ -37,14 +37,14 @@ export const Spinner = styled.span`
 
 const variantStyles: Record<ButtonVariant, ReturnType<typeof css>> = {
   primary: css`
-    background: ${brandVar.primary};
+    background: ${brandVar.action};
     color: ${brandVar.onPrimary};
-    border-color: ${brandVar.primary};
+    border-color: ${brandVar.action};
 
     @media (hover: hover) {
       &:hover:not(:disabled) {
-        background: ${brandVar.primaryHover};
-        border-color: ${brandVar.primaryHover};
+        background: ${brandVar.actionHover};
+        border-color: ${brandVar.actionHover};
       }
     }
   `,
@@ -141,7 +141,7 @@ export const StyledButton = styled.button<StyledButtonProps>`
   gap: 5px;
   width: ${({ $fullWidth }) => ($fullWidth ? '100%' : 'auto')};
   border: 1px solid ${palette.lineStrong};
-  border-radius: ${radii.md};
+  border-radius: ${radii.sm};
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1;

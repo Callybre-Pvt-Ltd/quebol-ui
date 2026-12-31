@@ -43,9 +43,9 @@ export function KitchenAlert({ restaurantId }: { restaurantId?: string }) {
         </Toast>
       )}
       {page.showSetup && (
-        <SetupBar>
+        <SetupBar data-alert-setup>
           <Title>{t('alerts.enableTitle')}</Title>
-          <Body>{t('alerts.enableBody')}</Body>
+          <Body role="status">{page.setupNote || t('alerts.enableBody')}</Body>
           <SetupActions>
             <Button
               size="sm"

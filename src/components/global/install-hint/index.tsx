@@ -11,7 +11,7 @@ export function InstallHint() {
   if (!hint.visible) return null
 
   return (
-    <Banner role="dialog" aria-label={t('install.title')} $lifted={hint.lifted}>
+    <Banner role="dialog" aria-label={t('install.title')} $place={hint.place}>
       <Copy>
         <Title>{t('install.title')}</Title>
         <p>{hint.iosHint ? t('install.iosHint') : t('install.body')}</p>

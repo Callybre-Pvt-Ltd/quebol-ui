@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { currentPushPermission, disableKitchenPush, enableKitchenPush } from '@/lib/notify/push'
+import { disableKitchenPush, enableKitchenPush, isKitchenPushOn } from '@/lib/notify/push'
 import { installStore } from '@/lib/pwa/install-store'
 import { isAndroid, isIos, isStandalone, iosNeedsHomeScreen } from '@/utils/pwa/platform'
 
@@ -15,7 +15,7 @@ export function useAlertsSection(restaurantId: string) {
   const [installed, setInstalled] = useState(() => isStandalone())
   const [iosOpen, setIosOpen] = useState(false)
   const [installing, setInstalling] = useState(false)
-  const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>('default')
+  const [alertsOn, setAlertsOn] = useState(false)
   const [alertBusy, setAlertBusy] = useState(false)
   const [alertMessage, setAlertMessage] = useState('')
 
@@ -23,7 +23,7 @@ export function useAlertsSection(restaurantId: string) {
     const onChange = () => setInstalled(isStandalone())
     const media = window.matchMedia('(display-mode: standalone)')
     media.addEventListener('change', onChange)
-    void currentPushPermission().then(setPermission)
+    void isKitchenPushOn().then(setAlertsOn, () => undefined)
     return () => media.removeEventListener('change', onChange)
   }, [])
 
@@ -45,7 +45,7 @@ export function useAlertsSection(restaurantId: string) {
     try {
       const result = await enableKitchenPush(restaurantId)
       if (result === 'granted') {
-        setPermission('granted')
+        setAlertsOn(true)
         setAlertMessage(t('alerts.enabled'))
         return
       }
@@ -54,10 +54,7 @@ export function useAlertsSection(restaurantId: string) {
         setIosOpen(true)
         return
       }
-      setPermission('denied')
-      setAlertMessage(t('alerts.denied'))
-    } catch {
-      setAlertMessage(t('alerts.denied'))
+      setAlertMessage(t(result === 'tabOnly' ? 'alerts.tabOnly' : 'alerts.denied'))
     } finally {
       setAlertBusy(false)
     }
@@ -66,7 +63,7 @@ export function useAlertsSection(restaurantId: string) {
   const disableAlerts = async () => {
     setAlertBusy(true)
     await disableKitchenPush().catch(() => undefined)
-    setPermission('default')
+    setAlertsOn(false)
     setAlertBusy(false)
     setAlertMessage('')
   }
@@ -83,7 +80,7 @@ export function useAlertsSection(restaurantId: string) {
     closeIos: () => setIosOpen(false),
     installing,
     install,
-    permission,
+    alertsOn,
     alertBusy,
     alertMessage,
     enableAlerts,

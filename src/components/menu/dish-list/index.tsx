@@ -8,7 +8,7 @@ import type { DishRowHandlers } from '@/components/menu/dish-row/helper'
 import { useReorder } from '@/hooks/menu/use-reorder/helper'
 import type { DishBrowser } from '@/hooks/menu/use-dish-browser/helper'
 
-import { Block, Count, Empty, Head, List, Rows, Title } from './styled'
+import { Block, Count, Head, List, Rows, Title } from './styled'
 
 export interface DishListProps {
   browser: DishBrowser
@@ -58,9 +58,7 @@ export function DishList({
                 </Button>
               )}
             </Head>
-            {items.length === 0 ? (
-              <Empty>{t('category.empty')}</Empty>
-            ) : (
+            {items.length > 0 && (
               <Rows data-reorder-list>
                 {items.map((item, index) => (
                   <DishRow
@@ -69,6 +67,7 @@ export function DishList({
                     currency={currency}
                     selected={browser.selected.has(item.id)}
                     selecting={browser.selecting}
+                    compact={browser.compact}
                     dragging={reorder.draggingId === item.id}
                     reorder={browser.canReorder && id && items.length > 1 ? reorder.handle : null}
                     isFirst={index === 0}

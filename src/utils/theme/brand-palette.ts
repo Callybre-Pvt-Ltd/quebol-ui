@@ -4,6 +4,9 @@
 
 export const PLATFORM_PRIMARY = '#FF9F1C'
 
+/** Saffron deep enough for small white text: 5:1, and 7:1 on hover. */
+const PLATFORM_ACTION = { fill: '#B45309', hover: '#92400E' }
+
 export interface BrandPalette {
   primary: string
   primaryHover: string
@@ -165,6 +168,17 @@ export function buildBrandPalette(input: string | null | undefined): BrandPalett
   }
 }
 
+/**
+ * Fill for dashboard buttons, whose labels are small and need 4.5:1. The guest
+ * menu keeps the exact colour the venue picked.
+ */
+export function actionFill(brand?: BrandPalette): { fill: string; hover: string } {
+  if (!brand || brand.primary === PLATFORM_PRIMARY) return PLATFORM_ACTION
+  if (brand.onPrimary === ON_LIGHT) return { fill: brand.primary, hover: brand.primaryHover }
+  const fill = accentTextOnLight(brand.primary)
+  return { fill, hover: darken(fill, 0.14) }
+}
+
 /** CSS custom properties for a brand scope element. */
 export function brandCssVars(palette: BrandPalette): Record<string, string> {
   return {
@@ -181,6 +195,8 @@ export function brandCssVars(palette: BrandPalette): Record<string, string> {
 export const brandVar = {
   primary: `var(--brand-primary, ${PLATFORM_PRIMARY})`,
   primaryHover: 'var(--brand-primary-hover, #DB830B)',
+  action: `var(--brand-action, var(--brand-primary, ${PLATFORM_PRIMARY}))`,
+  actionHover: 'var(--brand-action-hover, var(--brand-primary-hover, #DB830B))',
   onPrimary: 'var(--brand-on-primary, #FFFFFF)',
   surfaceTint: 'var(--brand-surface-tint, rgba(255, 159, 28, 0.14))',
   border: 'var(--brand-border, #C77400)',

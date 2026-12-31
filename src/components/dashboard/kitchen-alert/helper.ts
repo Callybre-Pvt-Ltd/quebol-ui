@@ -63,7 +63,7 @@ function remember(id: string): boolean {
 }
 
 export function useKitchenAlerts(restaurantId: string | undefined) {
-  const { t } = useTranslation(['dashboard', 'common'])
+  const { t } = useTranslation(['dashboard', 'common', 'settings'])
   const queryClient = useQueryClient()
   const [alert, setAlert] = useState<KitchenAlert | null>(null)
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>('default')
@@ -71,6 +71,7 @@ export function useKitchenAlerts(restaurantId: string | undefined) {
     () => sessionStorage.getItem('quebol.alertSetup') === '1',
   )
   const [setupBusy, setSetupBusy] = useState(false)
+  const [setupNote, setSetupNote] = useState('')
   const hideTimer = useRef<number>(0)
 
   const show = useCallback((next: KitchenAlert) => {
@@ -89,13 +90,16 @@ export function useKitchenAlerts(restaurantId: string | undefined) {
   const enableAlerts = useCallback(async () => {
     if (!restaurantId) return
     setSetupBusy(true)
+    setSetupNote('')
     const result = await enableKitchenPush(restaurantId)
     setSetupBusy(false)
     if (result === 'granted') {
       setPermission('granted')
       hideSetup()
+      return
     }
-  }, [restaurantId, hideSetup])
+    setSetupNote(t(result === 'tabOnly' ? 'settings:alerts.tabOnly' : 'settings:alerts.denied'))
+  }, [restaurantId, hideSetup, t])
 
   const dismiss = useCallback(() => {
     window.clearTimeout(hideTimer.current)
@@ -272,6 +276,7 @@ export function useKitchenAlerts(restaurantId: string | undefined) {
       !setupHidden &&
       !iosNeedsHomeScreen(),
     setupBusy,
+    setupNote,
     enableAlerts,
     hideSetup,
   }

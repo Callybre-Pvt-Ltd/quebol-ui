@@ -3,13 +3,15 @@ import styled, { css } from 'styled-components'
 import { fontSizes, fontWeights, palette, radii, spacing } from '@/styles/theme'
 import { brandVar } from '@/utils/theme/brand-palette'
 
-export const Wrap = styled.div<{ $bare: boolean }>`
+export const Wrap = styled.div<{ $bare: boolean; $tall: boolean }>`
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: ${spacing.xs};
   min-width: 0;
   padding: ${spacing['4xl']} ${spacing.xl};
+  min-height: ${({ $tall }) => ($tall ? 'clamp(340px, 52vh, 520px)' : 'auto')};
   text-align: center;
 
   ${({ $bare }) =>
@@ -47,6 +49,7 @@ export const Title = styled.h3`
 
 export const Hint = styled.p`
   max-width: 44ch;
+  text-wrap: balance;
   font-size: ${fontSizes.bodySm};
   color: ${palette.inkSoft};
 `

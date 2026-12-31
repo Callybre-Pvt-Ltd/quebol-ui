@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 
+import { crumbStore } from '@/lib/dashboard/crumb-store'
 import { sidebarStore } from '@/lib/dashboard/sidebar-store'
 
 export interface ShellNavItem {
@@ -27,6 +28,7 @@ export function isItemActive(item: Pick<ShellNavItem, 'to' | 'exact'>, pathname:
 export function useAppShell(groups: ShellNavGroup[]) {
   const { pathname } = useLocation()
   const collapsed = useSyncExternalStore(sidebarStore.subscribe, sidebarStore.getSnapshot)
+  const pageCrumb = useSyncExternalStore(crumbStore.subscribe, crumbStore.getSnapshot)
   const [moreOpen, setMoreOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
 
@@ -43,6 +45,15 @@ export function useAppShell(groups: ShellNavGroup[]) {
   const activeGroup = groups.find((group) => group.items.some((item) => isItemActive(item, pathname)))
   const activeItem = activeGroup?.items.find((item) => isItemActive(item, pathname))
 
+  // A group and its page can share a name. Saying it twice helps nobody.
+  const crumbs = [
+    ...new Set(
+      [activeGroup?.label, activeItem?.label, pageCrumb].filter((label): label is string =>
+        Boolean(label),
+      ),
+    ),
+  ]
+
   return {
     pathname,
     collapsed,
@@ -53,7 +64,6 @@ export function useAppShell(groups: ShellNavGroup[]) {
     paletteOpen,
     openPalette: () => setPaletteOpen(true),
     closePalette: useCallback(() => setPaletteOpen(false), []),
-    activeGroupLabel: activeGroup?.label ?? null,
-    activeLabel: activeItem?.label ?? null,
+    crumbs,
   }
 }

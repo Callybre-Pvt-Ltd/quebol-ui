@@ -1,5 +1,6 @@
 import styled, { css } from 'styled-components'
 
+import { Handle } from '@/components/menu/drag-handle/styled'
 import { focusRing, truncate } from '@/styles/mixins'
 import { fontSizes, fontWeights, palette, radii, shadows, spacing, transitions } from '@/styles/theme'
 import { brandVar } from '@/utils/theme/brand-palette'
@@ -20,6 +21,38 @@ const rowLook = css<{ $active: boolean }>`
   }
 `
 
+export const Name = styled.span`
+  ${truncate};
+`
+
+export const Count = styled.span<{ $active: boolean }>`
+  flex-shrink: 0;
+  min-width: 24px;
+  margin-left: auto;
+  padding: 2px ${spacing.sm};
+  font-size: ${fontSizes.labelSm};
+  font-weight: ${fontWeights.medium};
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: center;
+  color: ${({ $active }) => ($active ? brandVar.accentText : palette.inkSoft)};
+  background: ${({ $active }) => ($active ? palette.blush : palette.canvas)};
+  border-radius: ${radii.full};
+  transition: opacity ${transitions.fast};
+`
+
+export const ActionSlot = styled.span`
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: opacity ${transitions.fast};
+
+  @media (hover: hover) {
+    position: absolute;
+    right: 3px;
+    opacity: 0;
+  }
+`
+
 export const All = styled.button<{ $active: boolean }>`
   ${focusRing};
   ${rowLook};
@@ -28,8 +61,12 @@ export const All = styled.button<{ $active: boolean }>`
   gap: ${spacing.sm};
   width: 100%;
   min-height: 40px;
-  padding: 0 44px 0 ${spacing.md};
+  padding: 0 calc(34px + ${spacing.sm}) 0 ${spacing.md};
   text-align: left;
+
+  @media (hover: hover) {
+    padding-right: ${spacing.sm};
+  }
 `
 
 export const List = styled.ul`
@@ -42,14 +79,34 @@ export const List = styled.ul`
 
 export const Row = styled.li<{ $active: boolean; $dragging: boolean }>`
   ${rowLook};
+  position: relative;
   display: flex;
   align-items: center;
   min-width: 0;
 
+  @media (hover: hover) {
+    ${Handle} {
+      opacity: 0.4;
+      transition: opacity ${transitions.fast};
+    }
+
+    &:hover,
+    &:focus-within,
+    &:has([aria-expanded='true']) {
+      ${Handle},
+      ${ActionSlot} {
+        opacity: 1;
+      }
+
+      ${Count} {
+        opacity: 0;
+      }
+    }
+  }
+
   ${({ $dragging }) =>
     $dragging &&
     css`
-      position: relative;
       z-index: 1;
       background: ${palette.white};
       box-shadow: ${shadows.md};
@@ -77,15 +134,3 @@ export const Open = styled.button<{ $hidden: boolean }>`
   }
 `
 
-export const Name = styled.span`
-  ${truncate};
-`
-
-export const Count = styled.span`
-  flex-shrink: 0;
-  margin-left: auto;
-  font-size: ${fontSizes.labelSm};
-  font-weight: ${fontWeights.regular};
-  font-variant-numeric: tabular-nums;
-  color: ${palette.inkMuted};
-`

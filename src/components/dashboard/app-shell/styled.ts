@@ -1,10 +1,17 @@
 import { Link } from 'react-router-dom'
-import styled, { css } from 'styled-components'
+import styled, { createGlobalStyle, css } from 'styled-components'
 
 import { focusRing, hideScrollbar, truncate } from '@/styles/mixins'
 import { fontSizes, fontWeights, layout, palette, radii, spacing, transitions } from '@/styles/theme'
-import { brandCssVars, brandVar } from '@/utils/theme/brand-palette'
+import { actionFill, brandCssVars, brandVar } from '@/utils/theme/brand-palette'
 import type { BrandPalette } from '@/utils/theme/brand-palette'
+
+export const ActionColours = createGlobalStyle<{ $brand?: BrandPalette }>`
+  :root {
+    --brand-action: ${({ $brand }) => actionFill($brand).fill};
+    --brand-action-hover: ${({ $brand }) => actionFill($brand).hover};
+  }
+`
 
 export const Shell = styled.div<{ $brand?: BrandPalette }>`
   flex: 1;
@@ -90,6 +97,7 @@ export const GroupLabel = styled.p`
 
 export const NavRow = styled(Link)<{ $active: boolean; $collapsed: boolean }>`
   ${focusRing};
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: ${({ $collapsed }) => ($collapsed ? 'center' : 'flex-start')};
@@ -103,6 +111,17 @@ export const NavRow = styled(Link)<{ $active: boolean; $collapsed: boolean }>`
   background: ${({ $active }) => ($active ? brandVar.surfaceTint : 'transparent')};
   border-radius: ${radii.sm};
   transition: background ${transitions.fast};
+
+  &::before {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 0;
+    width: 3px;
+    content: '';
+    background: ${({ $active }) => ($active ? brandVar.primary : 'transparent')};
+    border-radius: ${radii.full};
+  }
 
   svg {
     color: ${({ $active }) => ($active ? brandVar.accentText : 'currentColor')};

@@ -4,7 +4,7 @@ import { clampLines, focusRing, truncate } from '@/styles/mixins'
 import { fontSizes, fontWeights, palette, radii, shadows, spacing, transitions } from '@/styles/theme'
 import { brandVar } from '@/utils/theme/brand-palette'
 
-export const Row = styled.li<{ $selected: boolean; $dragging: boolean }>`
+export const Row = styled.li<{ $selected: boolean; $dragging: boolean; $compact: boolean }>`
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto auto;
   grid-template-areas:
@@ -23,11 +23,18 @@ export const Row = styled.li<{ $selected: boolean; $dragging: boolean }>`
   }
 
   ${({ theme }) => theme.media.md} {
+    grid-template-columns: 24px 24px 40px minmax(0, 1fr) minmax(84px, auto) auto auto;
+    grid-template-areas:
+      'handle tick thumb copy price switch menu'
+      'handle tick thumb tags price switch menu';
+    min-height: ${({ $compact }) => ($compact ? '44px' : '60px')};
+    padding-block: ${({ $compact }) => ($compact ? spacing.xs : spacing.sm)};
+    padding-left: ${spacing.sm};
+  }
+
+  ${({ theme }) => theme.media.xl} {
     grid-template-columns: 24px 24px 40px minmax(0, 1fr) auto minmax(84px, auto) auto auto;
     grid-template-areas: 'handle tick thumb copy tags price switch menu';
-    gap: ${spacing.sm};
-    min-height: 60px;
-    padding: ${spacing.sm} ${spacing.md} ${spacing.sm} ${spacing.sm};
   }
 
   ${({ $dragging }) =>
@@ -59,7 +66,7 @@ export const TickSlot = styled.div<{ $always: boolean }>`
   }
 `
 
-export const Thumb = styled.div<{ $faded: boolean }>`
+export const Thumb = styled.div<{ $faded: boolean; $compact: boolean }>`
   display: flex;
   grid-area: thumb;
   align-items: center;
@@ -76,8 +83,9 @@ export const Thumb = styled.div<{ $faded: boolean }>`
 
   ${({ theme }) => theme.media.md} {
     align-self: center;
-    width: 40px;
-    height: 40px;
+    justify-self: center;
+    width: ${({ $compact }) => ($compact ? '28px' : '40px')};
+    height: ${({ $compact }) => ($compact ? '28px' : '40px')};
   }
 
   img {
@@ -91,7 +99,7 @@ export const Thumb = styled.div<{ $faded: boolean }>`
   }
 `
 
-export const Copy = styled.button`
+export const Copy = styled.button<{ $compact: boolean }>`
   ${focusRing};
   display: grid;
   grid-area: copy;
@@ -101,6 +109,10 @@ export const Copy = styled.button`
   align-content: center;
   text-align: left;
   border-radius: ${radii.xs};
+
+  ${({ theme }) => theme.media.md} {
+    min-height: ${({ $compact }) => ($compact ? '34px' : '44px')};
+  }
 
   @media (hover: hover) {
     &:hover strong {
@@ -127,10 +139,14 @@ export const Name = styled.strong<{ $faded: boolean }>`
   overflow-wrap: anywhere;
 `
 
-export const Desc = styled.span`
+export const Desc = styled.span<{ $compact: boolean }>`
   ${truncate};
   font-size: ${fontSizes.label};
   color: ${palette.inkMuted};
+
+  ${({ theme }) => theme.media.md} {
+    display: ${({ $compact }) => ($compact ? 'none' : 'inline')};
+  }
 `
 
 export const Tags = styled.div`
@@ -140,13 +156,9 @@ export const Tags = styled.div`
   gap: ${spacing.xs};
   min-width: 0;
 
-  ${({ theme }) => theme.media.md} {
+  ${({ theme }) => theme.media.xl} {
     justify-content: flex-end;
     max-width: 220px;
-  }
-
-  ${({ theme }) => theme.media.xl} {
-    max-width: 340px;
   }
 `
 

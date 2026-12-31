@@ -141,10 +141,10 @@ export const common = {
     table: 'Table',
   },
   install: {
-    title: 'Save QUEBOL on your phone',
-    body: 'Add it to your home screen. The kitchen and menu open in one tap, and order alerts can ring even when the tab is closed.',
+    title: 'Save QUEBOL on this device',
+    body: 'It opens in one tap, like any other app.',
     iosHint: 'Tap Share, then Add to Home Screen. Open QUEBOL from the icon so alerts work on iPhone.',
-    add: 'Add to home',
+    add: 'Install',
     later: 'Not now',
   },
   status: {

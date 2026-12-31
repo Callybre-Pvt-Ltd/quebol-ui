@@ -1,11 +1,15 @@
 import styled from 'styled-components'
 
-import { spacing } from '@/styles/theme'
+import { neoSurface } from '@/styles/mixins'
+import { shadows, spacing } from '@/styles/theme'
 
 export const Bar = styled.div`
+  ${neoSurface()};
   display: grid;
   gap: ${spacing.sm};
   min-width: 0;
+  padding: ${spacing.md};
+  box-shadow: ${shadows.sm};
 `
 
 export const Line = styled.div`
@@ -38,11 +42,20 @@ export const SelectSlot = styled.div`
   }
 `
 
+export const DensitySlot = styled.div`
+  display: none;
+
+  ${({ theme }) => theme.media.md} {
+    display: block;
+    margin-left: auto;
+  }
+`
+
 export const TickAll = styled.div<{ $always: boolean }>`
   display: ${({ $always }) => ($always ? 'block' : 'none')};
 
   ${({ theme }) => theme.media.md} {
     display: block;
-    margin-left: 41px;
+    margin-left: 28px;
   }
 `

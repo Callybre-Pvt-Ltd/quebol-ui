@@ -135,7 +135,7 @@ export const radii = {
   xs: '6px',
   sm: '8px',
   md: '10px',
-  lg: '14px',
+  lg: '12px',
   xl: '20px',
   full: '9999px',
 } as const

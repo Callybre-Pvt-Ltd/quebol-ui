@@ -1,3 +1,4 @@
+import { Rows2, Rows3 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/global/button'
@@ -9,7 +10,7 @@ import type { DishBrowser } from '@/hooks/menu/use-dish-browser/helper'
 import { AVAILABILITY_FILTERS, DIET_FILTERS, DISH_SORTS } from '@/utils/menu/dish-filters'
 import type { DietFilter, DishSort } from '@/utils/menu/dish-filters'
 
-import { Bar, Line, SearchSlot, SelectSlot, TickAll } from './styled'
+import { Bar, DensitySlot, Line, SearchSlot, SelectSlot, TickAll } from './styled'
 
 /** Narrowing the list. Every control here changes what a bulk edit can reach. */
 export function DishToolbar({ browser }: { browser: DishBrowser }) {
@@ -71,6 +72,18 @@ export function DishToolbar({ browser }: { browser: DishBrowser }) {
             {t('filter.clear')}
           </Button>
         )}
+        <DensitySlot>
+          <Segmented
+            iconOnly
+            label={t('filter.density.label')}
+            value={browser.compact ? 'compact' : 'comfortable'}
+            options={[
+              { value: 'comfortable', label: t('filter.density.comfortable'), icon: Rows2 },
+              { value: 'compact', label: t('filter.density.compact'), icon: Rows3 },
+            ]}
+            onChange={(value) => browser.setCompact(value === 'compact')}
+          />
+        </DensitySlot>
       </Line>
     </Bar>
   )
