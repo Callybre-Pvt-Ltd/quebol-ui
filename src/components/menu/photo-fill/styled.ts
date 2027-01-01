@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components'
 
 import { cardGrid, clampLines, focusRing, visuallyHidden } from '@/styles/mixins'
-import { fontSizes, fontWeights, palette, radii, spacing, transitions } from '@/styles/theme'
+import { fontSizes, fontWeights, palette, radii, spacing, tones, transitions } from '@/styles/theme'
 import { brandVar } from '@/utils/theme/brand-palette'
 
 export const Grid = styled.ul`
@@ -87,18 +87,20 @@ export const HiddenInput = styled.input`
   ${visuallyHidden};
 `
 
-export const Own = styled.label<{ $busy: boolean }>`
-  position: relative;
+export const Closest = styled.p`
+  font-size: ${fontSizes.labelSm};
+  color: ${tones.warning.fg};
+`
+
+const choice = css`
   display: inline-flex;
   align-items: center;
   justify-self: start;
   gap: 6px;
-  min-height: 36px;
+  min-height: 32px;
   font-size: ${fontSizes.label};
   font-weight: ${fontWeights.medium};
   color: ${palette.inkSoft};
-  cursor: ${({ $busy }) => ($busy ? 'progress' : 'pointer')};
-  opacity: ${({ $busy }) => ($busy ? 0.6 : 1)};
 
   svg {
     flex-shrink: 0;
@@ -106,15 +108,27 @@ export const Own = styled.label<{ $busy: boolean }>`
     height: 15px;
   }
 
-  &:has(input:focus-visible) {
-    outline: 2px solid ${brandVar.border};
-    outline-offset: 2px;
-  }
-
   @media (hover: hover) {
     &:hover {
       color: ${palette.ink};
       text-decoration: underline;
     }
+  }
+`
+
+export const Other = styled.button`
+  ${choice};
+  ${focusRing};
+`
+
+export const Own = styled.label<{ $busy: boolean }>`
+  ${choice};
+  position: relative;
+  cursor: ${({ $busy }) => ($busy ? 'progress' : 'pointer')};
+  opacity: ${({ $busy }) => ($busy ? 0.6 : 1)};
+
+  &:has(input:focus-visible) {
+    outline: 2px solid ${brandVar.border};
+    outline-offset: 2px;
   }
 `

@@ -269,7 +269,9 @@ export const menuManager = {
   },
   photos: {
     title: 'Add dish photos',
-    hint: 'We matched these photos to your dish names. Tap one to leave it out, or use your own. Guests are told they are reference photos.',
+    hint: 'We matched these photos to your dish names. Tap a photo to add it or leave it out. Guests are told they are reference photos.',
+    closest: 'Closest we have. Tap to use.',
+    other: 'Other photos',
     hintOwn: 'Add a photo to each dish. Each one is saved as soon as you pick it.',
     missing_one: '{{count}} dish has no photo.',
     missing_other: '{{count}} dishes have no photo.',

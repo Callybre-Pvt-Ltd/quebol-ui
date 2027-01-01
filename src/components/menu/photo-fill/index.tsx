@@ -1,4 +1,4 @@
-import { Camera, Check, ImagePlus } from 'lucide-react'
+import { Camera, Check, ImagePlus, RefreshCw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/global/button'
@@ -10,7 +10,7 @@ import { ACCEPTED_IMAGE_TYPES } from '@/utils/menu/photo-file'
 
 import { usePhotoFill } from './helper'
 import type { PhotoFillProps } from './helper'
-import { Empty, Grid, HiddenInput, Name, Own, Picture, Tick, Tile } from './styled'
+import { Closest, Empty, Grid, HiddenInput, Name, Other, Own, Picture, Tick, Tile } from './styled'
 
 /** One screen to give every bare dish a photo: take the suggestion, or add your own. */
 export function PhotoFill(props: PhotoFillProps) {
@@ -41,19 +41,19 @@ export function PhotoFill(props: PhotoFillProps) {
       {fill.failed && <LoadError onRetry={fill.retry} />}
       {!fill.loading && !fill.failed && (
         <Grid>
-          {fill.tiles.map(({ dish, src, own, on, sending }) => (
+          {fill.tiles.map(({ dish, src, own, on, sending, closest, hasMore }) => (
             <Tile key={dish.id}>
               {src ? (
                 <Picture
                   type="button"
-                  $on={own || on}
+                  $on={on}
                   disabled={own || sending}
-                  aria-pressed={own || on}
+                  aria-pressed={on}
                   aria-label={t('photos.use', { name: dish.name })}
-                  onClick={() => fill.toggle(dish.id)}
+                  onClick={() => fill.toggle(dish.id, on)}
                 >
                   <img src={src} alt="" loading="lazy" onError={hideBrokenImage} />
-                  {(own || on) && (
+                  {on && (
                     <Tick>
                       <Check aria-hidden />
                     </Tick>
@@ -65,6 +65,13 @@ export function PhotoFill(props: PhotoFillProps) {
                 </Empty>
               )}
               <Name>{dish.name}</Name>
+              {closest && <Closest>{t('photos.closest')}</Closest>}
+              {hasMore && (
+                <Other type="button" onClick={() => fill.showNext(dish.id)}>
+                  <RefreshCw aria-hidden />
+                  {t('photos.other')}
+                </Other>
+              )}
               <Own $busy={sending}>
                 <HiddenInput
                   type="file"

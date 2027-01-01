@@ -1,15 +1,16 @@
 import { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
-import type { LibraryPhoto } from '@/constants/dish-photos'
+import { loadPhotoLibrary } from '@/lib/photo-library'
 import { queryKeys } from '@/lib/query/keys'
+import type { LibraryPhoto } from '@/types/dish-photo'
 
 const NO_PHOTOS: LibraryPhoto[] = []
 
 export function usePhotoCredits() {
   const library = useQuery({
     queryKey: queryKeys.photoLibrary,
-    queryFn: async () => (await import('@/constants/dish-photos')).DISH_PHOTOS,
+    queryFn: loadPhotoLibrary,
     staleTime: Infinity,
   })
   const photos = library.data ?? NO_PHOTOS
