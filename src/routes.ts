@@ -2,6 +2,10 @@ import { lazyPage } from '@/utils/lazy-page'
 
 /** Each screen is its own download, so a guest opening a menu never fetches the dashboard. */
 export const LandingPage = lazyPage(() => import('@/pages/landing'), 'LandingPage')
+export const PhotoCreditsPage = lazyPage(
+  () => import('@/pages/photo-credits'),
+  'PhotoCreditsPage',
+)
 export const PrivacyPage = lazyPage(() => import('@/pages/privacy'), 'PrivacyPage')
 export const DataUsePage = lazyPage(() => import('@/pages/data-use'), 'DataUsePage')
 export const InvitePage = lazyPage(() => import('@/pages/invite'), 'InvitePage')

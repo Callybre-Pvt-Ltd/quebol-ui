@@ -47,9 +47,9 @@ export const StickyBar = styled.div`
   top: 0;
   z-index: ${({ theme }) => theme.zIndex.sticky};
   display: grid;
-  gap: 8px;
+  gap: 2px;
   margin-inline: calc(-1 * var(--guest-gutter));
-  padding: 10px var(--guest-gutter);
+  padding: ${spacing.sm} var(--guest-gutter) 0;
   background: rgba(255, 251, 243, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -57,7 +57,7 @@ export const StickyBar = styled.div`
 
   ${({ theme }) => theme.media.lg} {
     margin-inline: 0;
-    padding: ${spacing.md} 0;
+    padding: ${spacing.md} 0 0;
   }
 `
 
@@ -66,6 +66,7 @@ export const Toolbar = styled.div`
   align-items: center;
   gap: 8px;
   min-width: 0;
+  padding-bottom: ${spacing.sm};
 
   > div {
     flex: 1;
@@ -89,13 +90,9 @@ export const Announcement = styled.p`
   display: flex;
   align-items: flex-start;
   gap: ${spacing.sm};
-  margin: 0;
-  padding: ${spacing.sm} ${spacing.md};
-  font-size: ${fontSizes.labelSm};
+  font-size: ${fontSizes.label};
+  line-height: 1.5;
   color: ${palette.inkSoft};
-  background: ${palette.canvas};
-  border: 1px solid ${palette.line};
-  border-radius: 12px;
   overflow-wrap: anywhere;
 
   svg {
@@ -122,64 +119,54 @@ export const Results = styled.p`
 export const Section = styled.section`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: ${spacing.sm};
   min-width: 0;
-  scroll-margin-top: 124px;
+  padding-top: ${spacing.md};
+  scroll-margin-top: 112px;
 
   ${({ theme }) => theme.media.xl} {
-    gap: ${spacing.md};
-    scroll-margin-top: 84px;
+    scroll-margin-top: 72px;
   }
 `
 
 export const SectionTitle = styled.h2`
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 2px;
-  font-size: 1.0625rem;
+  align-items: baseline;
+  gap: ${spacing.sm};
+  padding-bottom: ${spacing.sm};
+  font-size: ${fontSizes.h1};
   font-weight: ${fontWeights.bold};
-  letter-spacing: -0.02em;
-  color: ${palette.ink};
-  overflow-wrap: anywhere;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  border-bottom: 1px solid ${palette.lineStrong};
 
-  &::before {
-    content: '';
-    flex-shrink: 0;
-    width: 3px;
-    height: 18px;
-    background: ${brandVar.primary};
-    border-radius: 999px;
-  }
-
-  ${({ theme }) => theme.media.md} {
-    font-size: ${fontSizes.h2};
+  > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 `
 
 export const SectionCount = styled.span`
-  margin-left: auto;
   flex-shrink: 0;
-  padding: 2px 9px;
-  font-size: ${fontSizes.micro};
-  font-weight: ${fontWeights.bold};
+  font-size: ${fontSizes.bodySm};
+  font-weight: ${fontWeights.regular};
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
-  color: ${palette.ink};
-  background: ${palette.canvas};
-  border: 1px solid ${palette.lineStrong};
-  border-radius: 999px;
+  color: ${palette.inkMuted};
 `
 
 export const Grid = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: ${spacing.sm};
 
   ${({ theme }) => theme.media.md} {
     ${cardGrid('320px')};
     align-items: stretch;
-    gap: ${spacing.md};
+    column-gap: ${spacing['4xl']};
   }
+`
+
+export const LoadingRows = styled(Grid)`
+  row-gap: ${spacing.lg};
 `
 
 export const LegalRow = styled.nav`

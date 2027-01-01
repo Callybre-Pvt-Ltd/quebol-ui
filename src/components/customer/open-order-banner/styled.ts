@@ -1,7 +1,8 @@
 import styled from 'styled-components'
 
 import { focusRing } from '@/styles/mixins'
-import { fontSizes, fontWeights, palette, radii, shadows, spacing, transitions } from '@/styles/theme'
+import { fontSizes, fontWeights, palette, radii, spacing, transitions } from '@/styles/theme'
+import { brandVar } from '@/utils/theme/brand-palette'
 
 export const Banner = styled.button`
   display: flex;
@@ -10,23 +11,20 @@ export const Banner = styled.button`
   gap: ${spacing.xs} ${spacing.md};
   width: 100%;
   min-width: 0;
-  min-height: 52px;
+  min-height: 54px;
   padding: ${spacing.sm} ${spacing.lg};
   font-size: ${fontSizes.bodySm};
   text-align: left;
+  color: ${palette.ink};
   background: ${palette.white};
-  border: 1px solid ${palette.lineStrong};
-  border-radius: ${radii.xl};
-  box-shadow: ${shadows.card};
-  transition:
-    border-color ${transitions.fast},
-    box-shadow ${transitions.fast};
+  border: 1px solid ${brandVar.border};
+  border-radius: ${radii.lg};
+  transition: background ${transitions.fast};
   ${focusRing};
 
   @media (hover: hover) {
     &:hover {
-      border-color: ${palette.inkMuted};
-      box-shadow: ${shadows.sm};
+      background: ${brandVar.surfaceTint};
     }
   }
 `
@@ -45,6 +43,5 @@ export const Go = styled.span`
   svg {
     width: 16px;
     height: 16px;
-    color: ${palette.inkMuted};
   }
 `

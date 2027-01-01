@@ -23,7 +23,7 @@ export default function DatePickerField({ label, value, placeholder, onChange }:
           token: {
             fontFamily: fontFamily.body,
             colorPrimary: palette.tomato,
-            colorText: palette.ink,
+            colorText: palette.tomato,
             colorBorder: palette.line,
             borderRadius: Number.parseInt(radii.md, 10) || 8,
           },

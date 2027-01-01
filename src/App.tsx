@@ -39,6 +39,7 @@ import {
   OrdersPage,
   PaymentsPage,
   PhonePage,
+  PhotoCreditsPage,
   PrivacyPage,
   RatingsPage,
   ReferralsPage,
@@ -79,6 +80,7 @@ export function App() {
       <Suspense fallback={<RouteLoading />}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/photo-credits" element={<PhotoCreditsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           {/* Route stays /cookies — that is the link people are given. Only the
               folder is named otherwise, so the dev server's module URL for it is not

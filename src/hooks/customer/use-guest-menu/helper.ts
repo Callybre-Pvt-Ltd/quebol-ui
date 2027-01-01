@@ -3,11 +3,9 @@ import { useQuery } from '@tanstack/react-query'
 
 import { publicApi } from '@/lib/api/public'
 import { useCart } from '@/lib/cart/cart-context'
+import { freshFor } from '@/lib/query/cache'
 import { queryKeys } from '@/lib/query/keys'
 import type { MenuItem } from '@/types/menu'
-
-/** Dishes sell out during service, so a guest's copy is not trusted for long. */
-const MENU_FRESH_MS = 60_000
 
 /** The menu, with the basket kept in step with its latest names and prices. */
 export function useGuestMenu(slug: string) {
@@ -16,8 +14,8 @@ export function useGuestMenu(slug: string) {
     queryKey: queryKeys.publicMenu(slug),
     queryFn: () => publicApi.getMenu(slug),
     enabled: Boolean(slug),
-    staleTime: MENU_FRESH_MS,
-    refetchInterval: MENU_FRESH_MS * 2,
+    staleTime: freshFor.guest,
+    refetchInterval: freshFor.guest,
   })
 
   const itemsById = useMemo(() => {

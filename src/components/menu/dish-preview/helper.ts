@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 
 import type { MenuItem } from '@/types/menu'
 import { portionOptions } from '@/components/customer/portion-picker/helper'
-import { buildBrandPalette } from '@/utils/theme/brand-palette'
+import { buildBrandPalette, guestPrimary } from '@/utils/theme/brand-palette'
 
 const nothing = () => undefined
 
@@ -16,7 +16,7 @@ export const DISPLAY_ONLY = {
 }
 
 export function useDishPreview(item: MenuItem, primaryColor: string) {
-  const brand = useMemo(() => buildBrandPalette(primaryColor), [primaryColor])
+  const brand = useMemo(() => buildBrandPalette(guestPrimary(primaryColor)), [primaryColor])
   const portions = portionOptions(item)
   const first = item.variants.find((variant) => variant.isDefault)?.id ?? portions[0]?.id ?? null
   return { brand, portionId: first }

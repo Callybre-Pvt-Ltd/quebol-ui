@@ -25,10 +25,10 @@ export function CustomerLayout() {
   if (query.isLoading || (page.restoringIdentity && hasPlace)) {
     return (
       <Shell $brand={brand}>
+        <Skeleton height="160px" />
         <LoadingGrid aria-busy>
-          <Skeleton height="180px" />
-          <Skeleton height="28px" width="60%" />
-          <Skeleton height="16px" width="85%" />
+          <Skeleton height="32px" width="60%" />
+          <Skeleton height="16px" width="40%" />
           <LoadingRows>
             <Skeleton height="136px" />
             <Skeleton height="136px" />

@@ -7,10 +7,11 @@
 export const palette = {
   canvas: '#FFF6E6',
   canvasAlt: '#F5E7CE',
-  ink: '#0F1730',
-  inkSoft: '#3D4663',
-  inkMuted: '#6E7690',
-  inkRaised: '#1B274F',
+  /** Text colours are variables: the guest menu swaps navy for a warm charcoal. */
+  ink: 'var(--ink, #0F1730)',
+  inkSoft: 'var(--ink-soft, #3D4663)',
+  inkMuted: 'var(--ink-muted, #6E7690)',
+  inkRaised: 'var(--ink-raised, #1B274F)',
   tomato: '#0F1730',
   tomatoDark: '#192344',
   raspberry: '#B35F00',
@@ -42,7 +43,7 @@ export const palette = {
 export const tones = {
   neutral: { bg: palette.canvasAlt, fg: palette.inkSoft, border: palette.lineStrong },
   brand: { bg: palette.blush, fg: palette.raspberryDark, border: palette.blushBorder },
-  info: { bg: '#E9ECF6', fg: '#2C3A6B', border: '#C9D0E6' },
+  info: { bg: '#F6ECDF', fg: '#6B5138', border: '#E2D2BC' },
   success: { bg: palette.chutneyWash, fg: '#1F6E41', border: '#B5E0C6' },
   warning: { bg: '#FFF0D6', fg: palette.raspberryDark, border: palette.blushBorder },
   danger: { bg: '#FDE9E2', fg: '#A8320F', border: '#F4BFAC' },

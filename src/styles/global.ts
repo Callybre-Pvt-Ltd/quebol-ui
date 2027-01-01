@@ -22,6 +22,13 @@ export const GlobalStyle = createGlobalStyle`
     --aa-border-strong: ${palette.lineStrong};
   }
 
+  :root[data-surface='guest'] {
+    --ink: #2E2823;
+    --ink-soft: #5E544B;
+    --ink-muted: #7A6E63;
+    --ink-raised: #453C35;
+  }
+
   *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;

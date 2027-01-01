@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
 
 import { visuallyHidden } from '@/styles/mixins'
 import { fontSizes, fontWeights, palette, radii, spacing, tones, transitions } from '@/styles/theme'
@@ -7,17 +7,23 @@ import { brandVar } from '@/utils/theme/brand-palette'
 export const Content = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: ${spacing.md};
+  gap: ${spacing.lg};
 `
 
 export const Cover = styled.img`
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  max-height: 38vh;
+  width: calc(100% + 2 * ${spacing.lg});
+  max-width: none;
+  max-height: 42vh;
+  margin: -${spacing.lg} -${spacing.lg} 0;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: ${palette.canvas};
-  border: 1px solid ${palette.line};
-  border-radius: ${radii.lg};
+  background: ${palette.canvasAlt};
+
+  ${({ theme }) => theme.media.md} {
+    width: calc(100% + 2 * ${spacing.xl});
+    margin: -${spacing.xl} -${spacing.xl} 0;
+    aspect-ratio: 16 / 9;
+  }
 `
 
 export const Facts = styled.div`
@@ -25,8 +31,7 @@ export const Facts = styled.div`
   flex-wrap: wrap;
   align-items: center;
   gap: 6px ${spacing.sm};
-  font-size: ${fontSizes.labelSm};
-  font-weight: ${fontWeights.medium};
+  font-size: ${fontSizes.label};
   color: ${palette.inkSoft};
 
   > span:nth-child(2) {
@@ -45,13 +50,11 @@ export const Desc = styled.p`
 export const Group = styled.fieldset`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: ${spacing.sm};
   min-width: 0;
   margin: 0;
-  padding: ${spacing.md};
-  background: ${palette.cream};
-  border: 1px solid ${palette.line};
-  border-radius: ${radii.lg};
+  padding: ${spacing.lg} 0 0;
+  border: 0;
+  border-top: 1px solid ${palette.line};
 `
 
 export const Legend = styled.legend`
@@ -62,21 +65,17 @@ export const Legend = styled.legend`
   gap: 2px ${spacing.md};
   float: left;
   width: 100%;
-  margin: 0;
-  padding: 0 0 2px;
-  font-size: ${fontSizes.bodySm};
-  font-weight: ${fontWeights.bold};
-  color: ${palette.ink};
+  padding: 0 0 ${spacing.xs};
+  font-size: ${fontSizes.h3};
+  font-weight: ${fontWeights.semibold};
+  letter-spacing: -0.01em;
 `
 
 export const Rule = styled.span`
-  padding: 1px 8px;
-  font-size: ${fontSizes.micro};
-  font-weight: ${fontWeights.semibold};
-  color: ${palette.inkSoft};
-  background: ${palette.white};
-  border: 1px solid ${palette.line};
-  border-radius: ${radii.full};
+  font-size: ${fontSizes.label};
+  font-weight: ${fontWeights.regular};
+  letter-spacing: 0;
+  color: ${palette.inkMuted};
 `
 
 export const Problem = styled.p`
@@ -93,27 +92,24 @@ export const Problem = styled.p`
 export const Options = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
 `
 
 export const Option = styled.label<{ $selected: boolean; $off: boolean }>`
   position: relative;
   display: flex;
   align-items: center;
-  gap: ${spacing.sm};
+  gap: ${spacing.md};
   min-width: 0;
-  min-height: 46px;
-  padding: ${spacing.sm} ${spacing.md};
-  font-size: ${fontSizes.bodySm};
+  min-height: 50px;
+  padding: ${spacing.sm} 0;
+  font-size: ${fontSizes.body};
   font-weight: ${({ $selected }) => ($selected ? fontWeights.semibold : fontWeights.regular)};
   color: ${({ $off, $selected }) => ($off && !$selected ? palette.inkMuted : palette.ink)};
-  background: ${({ $selected }) => ($selected ? brandVar.surfaceTint : palette.white)};
-  border: 1.5px solid ${({ $selected }) => ($selected ? brandVar.primary : palette.line)};
-  border-radius: ${radii.md};
   cursor: ${({ $off }) => ($off ? 'not-allowed' : 'pointer')};
-  transition:
-    background ${transitions.fast},
-    border-color ${transitions.fast};
+
+  &:not(:last-child) {
+    border-bottom: 1px solid ${palette.line};
+  }
 
   input {
     ${visuallyHidden};
@@ -127,18 +123,15 @@ export const Option = styled.label<{ $selected: boolean; $off: boolean }>`
 
 export const Mark = styled.span<{ $round: boolean; $on: boolean }>`
   flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid ${palette.inkMuted};
+  width: 20px;
+  height: 20px;
+  background: ${({ $on }) => ($on ? brandVar.primary : palette.white)};
+  border: 1.5px solid ${({ $on }) => ($on ? brandVar.primary : palette.inkMuted)};
   border-radius: ${({ $round }) => ($round ? radii.full : radii.xs)};
-
-  ${({ $on }) =>
-    $on &&
-    css`
-      background: ${brandVar.primary};
-      border-color: ${brandVar.primary};
-      box-shadow: inset 0 0 0 3px ${palette.white};
-    `}
+  box-shadow: ${({ $on }) => ($on ? `inset 0 0 0 3px ${palette.white}` : 'none')};
+  transition:
+    background ${transitions.fast},
+    box-shadow ${transitions.fast};
 `
 
 export const OptionName = styled.span`
@@ -166,4 +159,16 @@ export const FootRow = styled.div`
 export const AddSlot = styled.div`
   flex: 1;
   min-width: 0;
+`
+
+export const PhotoNote = styled.p`
+  margin-top: -${spacing.sm};
+  font-size: ${fontSizes.labelSm};
+  color: ${palette.inkMuted};
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 `

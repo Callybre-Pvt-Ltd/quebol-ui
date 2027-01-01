@@ -145,6 +145,23 @@ function MenuList({ page, restaurant }: { page: MenuPageState; restaurant: Resta
       )}
       {page.canScan && <ImportNotice scan={page.scan} onOpen={page.openImport} />}
       {!page.canScan && !page.planLoading && <SheetImport sheet={page.sheet} />}
+      {page.photoHint > 0 && (
+        <Notice
+          title={t('photos.missing', { count: page.photoHint })}
+          action={
+            <>
+              <Button size="sm" variant="ghost" onClick={page.hidePhotoHint}>
+                {t('photos.later')}
+              </Button>
+              <Button size="sm" onClick={() => page.pickMore('photos')}>
+                {t('photos.open')}
+              </Button>
+            </>
+          }
+        >
+          {t('photos.missingHint')}
+        </Notice>
+      )}
       {pairing.running && <Notice tone="info">{t('pairing.running')}</Notice>}
       {pairing.failed && <Notice tone="danger">{t('pairing.failed')}</Notice>}
       {pairing.finished && (

@@ -1,4 +1,4 @@
-import { ArrowLeft, UtensilsCrossed } from 'lucide-react'
+import { ArrowLeft, Plus, UtensilsCrossed } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { CartBill } from '@/components/customer/cart-bill'
@@ -11,14 +11,17 @@ import { PayChoice } from '@/components/customer/pay-choice'
 import { UpsellRow } from '@/components/customer/upsell-row'
 import { Badge } from '@/components/global/badge'
 import { Button } from '@/components/global/button'
-import { Card } from '@/components/global/card'
 import { EmptyState } from '@/components/global/empty-state'
 import { TextArea, TextField } from '@/components/global/field'
 import { IconButton } from '@/components/global/icon-button'
 import { Notice } from '@/components/global/notice'
+import { formatMoney } from '@/utils/format'
 
 import { ORDER_NOTE_LIMIT, useCartPage } from './helper'
 import {
+  AddMore,
+  Block,
+  BlockTitle,
   Column,
   Columns,
   CouponNote,
@@ -29,6 +32,8 @@ import {
   Lines,
   Page,
   PlaceBar,
+  PlaceRow,
+  PlaceTotal,
   Subtitle,
   Title,
 } from './styled'
@@ -40,16 +45,15 @@ export function CartPage() {
   const { currency } = restaurant
 
   const alreadyOn = addingTo && (
-    <Card
-      title={t('cart.alreadyOn', { number: addingTo.orderNumber })}
-      actions={
+    <Block>
+      <BlockTitle>
+        {t('cart.alreadyOn', { number: addingTo.orderNumber })}
         <Button size="sm" variant="ghost" onClick={() => page.goTrack(addingTo.id)}>
           {t('watch.see')}
         </Button>
-      }
-    >
+      </BlockTitle>
       <OrderLines items={addingTo.items} currency={currency} />
-    </Card>
+    </Block>
   )
 
   return (
@@ -119,9 +123,12 @@ export function CartPage() {
                 />
               ))}
             </Lines>
+            <AddMore type="button" onClick={page.goMenu}>
+              <Plus aria-hidden />
+              {t('track.addMore')}
+            </AddMore>
 
             <UpsellRow
-              slug={page.slug}
               currency={currency}
               itemsById={page.itemsById}
               onAdd={page.addSuggestion}
@@ -141,7 +148,8 @@ export function CartPage() {
 
           <Column $sticky>
             {page.canUseCoupon && (
-              <Card title={t('cart.coupon')}>
+              <Block>
+                <BlockTitle>{t('cart.coupon')}</BlockTitle>
                 <CouponRow
                   onSubmit={(event) => {
                     event.preventDefault()
@@ -186,28 +194,30 @@ export function CartPage() {
                     {page.couponProblem}
                   </CouponNote>
                 )}
-              </Card>
+              </Block>
             )}
 
             {page.isParcel && <ParcelCheckout parcel={page.parcel} />}
 
             {page.canChoosePayment && (
-              <Card title={t('cart.payTitle')}>
+              <Block>
+                <BlockTitle>{t('cart.payTitle')}</BlockTitle>
                 <PayChoice
                   value={page.paymentMethod}
                   disabled={page.placing}
                   onChange={page.setPaymentMethod}
                 />
-              </Card>
+              </Block>
             )}
 
-            <Card title={t('cart.bill')}>
+            <Block $paper>
+              <BlockTitle>{t('cart.bill')}</BlockTitle>
               {page.sessionEnded ? (
                 <Hint>{t('cart.noSession')}</Hint>
               ) : (
                 <CartBill bill={bill} currency={currency} shortBy={page.shortBy} />
               )}
-            </Card>
+            </Block>
 
             <PlaceBar>
               {page.failure && (
@@ -215,15 +225,17 @@ export function CartPage() {
                   {page.failure}
                 </Notice>
               )}
-              <Button
-                size="lg"
-                fullWidth
-                loading={page.placing}
-                disabled={!page.canPlace}
-                onClick={page.place}
-              >
-                {page.placeLabel}
-              </Button>
+              <PlaceRow>
+                {bill.quote && (
+                  <PlaceTotal>
+                    {t('cart.total')}
+                    <strong>{formatMoney(bill.quote.total, currency)}</strong>
+                  </PlaceTotal>
+                )}
+                <Button size="lg" loading={page.placing} disabled={!page.canPlace} onClick={page.place}>
+                  {page.placeLabel}
+                </Button>
+              </PlaceRow>
               {!page.canChoosePayment && !page.payOnlineOnly && (
                 <Hint>{t(page.isParcel ? 'parcel.payHint' : 'cart.payCounterHint')}</Hint>
               )}

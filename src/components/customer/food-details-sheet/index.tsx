@@ -7,9 +7,11 @@ import { TextArea } from '@/components/global/field'
 import { Modal } from '@/components/global/modal'
 import { QuantityControl } from '@/components/global/quantity-control'
 import { VegMark } from '@/components/global/veg-mark'
+import { ROUTES } from '@/constants/site'
 import type { DishTarget } from '@/hooks/customer/use-dish-sheet/helper'
 import type { AddToCartInput } from '@/lib/cart/lines'
 import { formatMoney } from '@/utils/format'
+import { libraryPhotoId } from '@/utils/menu/dish-photo-match'
 import { isPortionItem } from '@/utils/menu/portion'
 import { hideBrokenImage } from '@/utils/image'
 
@@ -28,6 +30,7 @@ import {
   OptionName,
   OptionPrice,
   Options,
+  PhotoNote,
   Problem,
   Rule,
 } from './styled'
@@ -54,6 +57,7 @@ export function FoodDetailsSheet({
   const unavailable = unavailableLabel(t, item)
   const served = unavailable ? null : windowLabel(t, item)
   const spice = spiceLabel(t, item)
+  const libraryPhoto = libraryPhotoId(item.imageUrl)
   const locked = readOnly || Boolean(unavailable)
   const priced = (price: number) => (price > 0 ? `+${formatMoney(price, currency)}` : t('dish.free'))
 
@@ -83,6 +87,14 @@ export function FoodDetailsSheet({
     >
       <Content>
         {item.imageUrl && <Cover src={item.imageUrl} alt="" onError={hideBrokenImage} />}
+        {libraryPhoto && (
+          <PhotoNote>
+            {t('dish.referencePhoto')}{' '}
+            <a href={`${ROUTES.photoCredits}#${libraryPhoto}`} target="_blank" rel="noreferrer">
+              {t('dish.photoCredit')}
+            </a>
+          </PhotoNote>
+        )}
 
         <Facts>
           <VegMark veg={item.isVegetarian} size={16} />

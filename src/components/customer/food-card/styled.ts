@@ -1,48 +1,29 @@
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
 
 import { clampLines, focusRing } from '@/styles/mixins'
 import { fontSizes, fontWeights, palette, radii, shadows, spacing, tones, transitions } from '@/styles/theme'
 import { brandVar } from '@/utils/theme/brand-palette'
 
-export const Card = styled.article<{ $dim: boolean }>`
+export const Card = styled.article<{ $dim: boolean; $plain: boolean }>`
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: ${spacing.sm};
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: ${spacing.md};
   min-width: 0;
-  height: 100%;
-  padding: 14px;
-  background: ${palette.white};
-  border: 1px solid ${palette.line};
-  border-radius: ${radii.xl};
-  box-shadow: ${shadows.card};
-  transition:
-    border-color ${transitions.fast},
-    box-shadow ${transitions.fast},
-    transform ${transitions.fast};
+  padding: ${({ $plain }) => ($plain ? `${spacing.md} 0` : `${spacing.lg} 0 ${spacing.xl}`)};
+  border-bottom: 1px solid ${palette.line};
 
   img {
-    opacity: ${({ $dim }) => ($dim ? 0.45 : 1)};
-  }
-
-  ${({ theme }) => theme.media.md} {
-    padding: ${spacing.lg};
-  }
-
-  @media (hover: hover) {
-    &:hover {
-      border-color: ${palette.lineStrong};
-      box-shadow: ${shadows.sm};
-    }
+    filter: ${({ $dim }) => ($dim ? 'grayscale(1)' : 'none')};
+    opacity: ${({ $dim }) => ($dim ? 0.5 : 1)};
   }
 `
 
-export const Top = styled.div`
+export const Top = styled.div<{ $plain: boolean }>`
   display: flex;
-  flex: 1;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+  align-items: ${({ $plain }) => ($plain ? 'center' : 'flex-start')};
+  gap: ${spacing.lg};
   min-width: 0;
 `
 
@@ -50,7 +31,7 @@ export const Text = styled.div`
   display: grid;
   flex: 1;
   align-content: start;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
 `
 
@@ -58,71 +39,76 @@ export const MetaTop = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  min-height: 18px;
+  gap: 2px ${spacing.sm};
+  min-height: 20px;
+  font-size: ${fontSizes.labelSm};
+  font-weight: ${fontWeights.semibold};
+  color: ${brandVar.accentText};
+`
+
+export const MenuLine = styled.div`
+  display: flex;
+  align-items: baseline;
+  gap: ${spacing.sm};
+  min-width: 0;
+
+  > span:first-child {
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+`
+
+export const Leader = styled.span`
+  flex: 1;
+  border-bottom: 2px dotted ${palette.lineStrong};
 `
 
 export const Name = styled.h3`
-  margin: 0;
-  font-size: 0.96875rem;
-  font-weight: ${fontWeights.bold};
-  line-height: 1.25;
+  font-size: ${fontSizes.bodyLg};
+  font-weight: ${fontWeights.semibold};
+  line-height: 1.3;
   letter-spacing: -0.015em;
-
-  ${({ theme }) => theme.media.md} {
-    font-size: 1.03125rem;
-  }
 `
 
 export const NameButton = styled.button`
   min-width: 0;
-  padding: 0;
-  font: inherit;
   color: ${palette.ink};
   text-align: left;
-  background: none;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   ${focusRing};
 
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: ${radii.xl};
   }
 `
 
 export const Price = styled.p`
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: ${fontWeights.bold};
+  flex-shrink: 0;
+  font-size: ${fontSizes.body};
+  font-weight: ${fontWeights.medium};
   color: ${palette.ink};
   font-variant-numeric: tabular-nums;
-
-  ${({ theme }) => theme.media.md} {
-    font-size: ${fontSizes.body};
-  }
 `
 
 export const Desc = styled.p`
-  margin: 2px 0 0;
-  font-size: ${fontSizes.labelSm};
-  line-height: 1.45;
+  max-width: 46ch;
+  margin-top: 3px;
+  font-size: ${fontSizes.label};
+  line-height: 1.5;
   color: ${palette.inkSoft};
   ${clampLines(2)};
-
-  ${({ theme }) => theme.media.md} {
-    font-size: ${fontSizes.label};
-  }
 `
 
 export const Facts = styled.div`
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
+  gap: 0 ${spacing.md};
   min-width: 0;
-  padding-top: 4px;
+  padding-top: 2px;
+  font-size: ${fontSizes.labelSm};
+  color: ${palette.inkMuted};
 
   &:empty {
     display: none;
@@ -130,157 +116,77 @@ export const Facts = styled.div`
 `
 
 export const Fact = styled.span<{ $spicy?: boolean }>`
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
   min-width: 0;
-  padding: 2px 8px;
-  font-size: 0.6875rem;
-  font-weight: ${fontWeights.semibold};
-  color: ${({ $spicy }) => ($spicy ? tones.danger.fg : palette.inkSoft)};
-  background: ${({ $spicy }) => ($spicy ? tones.danger.bg : palette.canvas)};
-  border: 1px solid ${({ $spicy }) => ($spicy ? tones.danger.border : palette.line)};
-  border-radius: ${radii.full};
-
-  svg {
-    flex-shrink: 0;
-    width: 11px;
-    height: 11px;
-    color: ${({ $spicy }) => ($spicy ? tones.danger.fg : palette.inkMuted)};
-  }
+  font-weight: ${({ $spicy }) => ($spicy ? fontWeights.medium : fontWeights.regular)};
+  color: ${({ $spicy }) => ($spicy ? tones.danger.fg : 'inherit')};
 `
 
-export const MediaColumn = styled.div`
+export const MediaColumn = styled.div<{ $photo: boolean }>`
   position: relative;
   z-index: 1;
+  display: grid;
   flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 96px;
-  min-width: 96px;
+  justify-items: center;
+  width: ${({ $photo }) => ($photo ? 'clamp(104px, 31vw, 128px)' : 'auto')};
   pointer-events: none;
 
-  > * {
+  > :last-child {
     pointer-events: auto;
-  }
-
-  ${({ theme }) => theme.media.sm} {
-    width: 112px;
-    min-width: 112px;
-  }
-`
-
-export const PhotoFrame = styled.div`
-  width: 96px;
-  height: 96px;
-  overflow: hidden;
-  background: ${palette.canvas};
-  border: 1px solid ${palette.line};
-  border-radius: ${radii.lg};
-
-  ${({ theme }) => theme.media.sm} {
-    width: 112px;
-    height: 112px;
   }
 `
 
 export const Photo = styled.img`
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1;
   object-fit: cover;
-`
-
-export const MediaPlaceholder = styled.div<{ $veg: boolean }>`
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 76px;
-  background: ${({ $veg }) =>
-    $veg
-      ? 'linear-gradient(135deg, #EEF7F0 0%, #FFF6E6 100%)'
-      : 'linear-gradient(135deg, #FCEFE9 0%, #FFF6E6 100%)'};
-  border: 1px solid ${palette.line};
+  background: ${palette.canvasAlt};
   border-radius: ${radii.lg};
-
-  svg {
-    width: 24px;
-    height: 24px;
-    color: ${({ $veg }) => ($veg ? tones.success.fg : brandVar.accentText)};
-    opacity: 0.7;
-  }
-
-  ${({ theme }) => theme.media.sm} {
-    width: 112px;
-    height: 84px;
-  }
 `
 
 export const ActionAnchor = styled.div<{ $over: boolean }>`
   display: flex;
   justify-content: center;
-  width: 100%;
-  ${({ $over }) =>
-    $over
-      ? css`
-          margin-top: -16px;
-        `
-      : css`
-          margin-top: -14px;
-        `}
+  margin-top: ${({ $over }) => ($over ? '-20px' : 0)};
 
-  /* Keep quantity stepper snug over the card media column on 320px phones. */
   > div {
-    height: 34px;
-    border-color: ${brandVar.primary};
-    border-radius: ${radii.full};
-    box-shadow: 0 4px 12px rgba(15, 23, 48, 0.12);
-    overflow: hidden;
+    height: 38px;
+    border-color: ${brandVar.border};
+    border-radius: ${radii.sm};
+    box-shadow: ${shadows.md};
 
     button {
-      width: 30px;
+      width: 32px;
+    }
+
+    button,
+    span {
       color: ${brandVar.accentText};
-      border-radius: 0;
     }
 
     span {
-      min-width: 22px;
-      font-size: ${fontSizes.labelSm};
-      font-weight: ${fontWeights.bold};
+      min-width: 26px;
     }
   }
 `
 
-export const ActionBtn = styled.button<{ $primary?: boolean }>`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-width: 82px;
-  height: 34px;
-  padding: 0 12px;
-  font-size: ${fontSizes.labelSm};
-  font-weight: ${fontWeights.bold};
-  letter-spacing: 0.01em;
+export const ActionBtn = styled.button<{ $plain: boolean }>`
+  min-width: ${({ $plain }) => ($plain ? '72px' : '90px')};
+  height: 38px;
+  padding: 0 ${({ $plain }) => ($plain ? spacing.md : spacing.lg)};
+  font-size: ${fontSizes.bodySm};
+  font-weight: ${fontWeights.semibold};
   white-space: nowrap;
-  color: ${brandVar.onPrimary};
-  background: ${brandVar.primary};
-  border: 2px solid ${palette.white};
-  border-radius: ${radii.full};
-  box-shadow: 0 4px 12px rgba(255, 159, 28, 0.34);
-  cursor: pointer;
+  color: ${brandVar.accentText};
+  background: ${palette.white};
+  border: 1px solid ${brandVar.border};
+  border-radius: ${radii.sm};
+  box-shadow: ${({ $plain }) => ($plain ? 'none' : shadows.md)};
   touch-action: manipulation;
   transition:
     transform ${transitions.fast},
-    box-shadow ${transitions.fast},
-    filter ${transitions.fast};
+    color ${transitions.fast},
+    background ${transitions.fast};
   ${focusRing};
-
-  svg {
-    flex-shrink: 0;
-    width: 13px;
-    height: 13px;
-  }
 
   &:active {
     transform: scale(0.96);
@@ -288,23 +194,23 @@ export const ActionBtn = styled.button<{ $primary?: boolean }>`
 
   @media (hover: hover) {
     &:hover {
-      filter: brightness(0.96);
-      box-shadow: 0 6px 16px rgba(255, 159, 28, 0.42);
+      color: ${brandVar.onPrimary};
+      background: ${brandVar.primary};
     }
   }
+`
+
+export const SoldOut = styled.span`
+  padding: 5px 10px;
+  font-size: ${fontSizes.labelSm};
+  font-weight: ${fontWeights.medium};
+  text-align: center;
+  color: ${palette.inkSoft};
+  background: ${palette.canvasAlt};
+  border-radius: ${radii.xs};
 `
 
 export const PortionRow = styled.div`
   position: relative;
   z-index: 1;
-  padding-top: 4px;
-`
-
-export const InCart = styled.span`
-  padding: 1px 7px;
-  font-size: 0.6875rem;
-  font-weight: ${fontWeights.bold};
-  color: ${brandVar.accentText};
-  background: ${brandVar.surfaceTint};
-  border-radius: ${radii.full};
 `

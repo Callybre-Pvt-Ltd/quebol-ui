@@ -12,6 +12,11 @@ export const legal = {
     more: 'What we store',
   },
 
+  photos: {
+    title: 'Dish photo credits',
+    intro:
+      'Some menus use photos from a shared library to show what a dish usually looks like. These are the people who took them. Each photo was cropped and made smaller, and is shared under the licence named beside it.',
+  },
   privacy: {
     title: 'Privacy policy',
     intro:

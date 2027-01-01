@@ -83,9 +83,8 @@ export const queryKeys = {
   publicReviewSummary: (slug: string) =>
     ['public', 'reviews', 'summary', slug] as const,
   allUpsells: ['upsells'] as const,
+  photoLibrary: ['photo-library'] as const,
   upsells: (menuItemId: string) => ['upsells', menuItemId] as const,
-  publicUpsells: (slug: string, menuItemId: string) =>
-    ['public', 'upsells', slug, menuItemId] as const,
   analyticsSummary: (restaurantId: string, rangeDays: number) =>
     ['analytics', 'summary', restaurantId, rangeDays] as const,
   dishPerformance: (restaurantId: string, rangeDays: number) =>

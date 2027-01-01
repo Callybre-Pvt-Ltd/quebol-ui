@@ -7,6 +7,7 @@ export const ROUTES = {
   dashboard: '/dashboard',
   privacy: '/privacy',
   cookies: '/cookies',
+  photoCredits: '/photo-credits',
 } as const
 
 /** Anchors on the landing page. Links to them are shared, so the ids stay as they are. */

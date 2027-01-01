@@ -1,11 +1,8 @@
 import { useId, useState } from 'react'
 import type { ChangeEvent } from 'react'
 
-/** Matches the server's ceiling, so an oversized file is refused before any upload. */
-const MAX_DISH_BYTES = 4 * 1024 * 1024
-export const ACCEPTED_IMAGE_TYPES = 'image/png,image/jpeg,image/webp'
-
-export type PhotoProblem = 'photoTooBig' | 'photoWrongType'
+import { readyPhoto } from '@/utils/menu/photo-file'
+import type { PhotoProblem } from '@/utils/menu/photo-file'
 
 export function useDishImage(onPick: (file: File) => void, onRemove: () => void) {
   const inputId = useId()
@@ -14,17 +11,14 @@ export function useDishImage(onPick: (file: File) => void, onRemove: () => void)
   return {
     inputId,
     problem,
-    pick: (event: ChangeEvent<HTMLInputElement>) => {
+    pick: async (event: ChangeEvent<HTMLInputElement>) => {
       const file = event.target.files?.[0]
       // Reset first: picking the same file twice must still count as a change.
       event.target.value = ''
       if (!file) return
-      if (!ACCEPTED_IMAGE_TYPES.split(',').includes(file.type)) setProblem('photoWrongType')
-      else if (file.size > MAX_DISH_BYTES) setProblem('photoTooBig')
-      else {
-        setProblem(null)
-        onPick(file)
-      }
+      const ready = await readyPhoto(file)
+      setProblem(ready.problem)
+      if (ready.file) onPick(ready.file)
     },
     remove: () => {
       setProblem(null)

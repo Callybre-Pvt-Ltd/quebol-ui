@@ -1,8 +1,6 @@
-import { Clock, Flame, Plus, SlidersHorizontal, UtensilsCrossed } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { PortionPicker } from '@/components/customer/portion-picker'
-import { Badge } from '@/components/global/badge'
 import { QuantityControl } from '@/components/global/quantity-control'
 import { VegMark } from '@/components/global/veg-mark'
 import type { MenuItem } from '@/types/menu'
@@ -19,16 +17,16 @@ import {
   Desc,
   Fact,
   Facts,
-  InCart,
+  Leader,
   MediaColumn,
-  MediaPlaceholder,
+  MenuLine,
   MetaTop,
   Name,
   NameButton,
   Photo,
-  PhotoFrame,
   PortionRow,
   Price,
+  SoldOut,
   Text,
   Top,
 } from './styled'
@@ -64,11 +62,32 @@ export function FoodCard({
   const hasOptions = itemHasOptions(item)
   const portions = isPortionItem(item)
   const canAdd = !readOnly && !unavailable
+  // Nothing to show but a name and a price: set it like a line on a printed menu.
+  const plain = !item.imageUrl && !item.description && !portions
 
+  const mark = (
+    <VegMark
+      veg={item.isVegetarian}
+      size={15}
+      label={t(item.isVegetarian ? 'common:labels.veg' : 'common:labels.nonVeg')}
+    />
+  )
+  const notes = (
+    <>
+      {item.isBestseller && <span>{t('dish.bestseller')}</span>}
+      {quantity > 0 && hasOptions && <span>{t('dish.inCart', { count: quantity })}</span>}
+    </>
+  )
+  const price = (
+    <Price>
+      {hasOptions && item.variants.length > 1
+        ? t('dish.startsAt', { price: formatMoney(item.basePrice, currency) })
+        : formatMoney(item.basePrice, currency)}
+    </Price>
+  )
   const actionNode = canAdd ? (
     hasOptions ? (
-      <ActionBtn type="button" onClick={onOpen} $primary>
-        <SlidersHorizontal aria-hidden />
+      <ActionBtn type="button" $plain={plain} onClick={onOpen}>
         {t('dish.customise')}
       </ActionBtn>
     ) : quantity > 0 ? (
@@ -79,80 +98,59 @@ export function FoodCard({
         onDecrement={onDecrement}
       />
     ) : (
-      <ActionBtn
-        type="button"
-        $primary
-        aria-label={t('dish.addOne', { name: item.name })}
-        onClick={onAdd}
-      >
-        <Plus aria-hidden />
+      <ActionBtn type="button" $plain={plain} aria-label={t('dish.addOne', { name: item.name })} onClick={onAdd}>
         {t('common:actions.add')}
       </ActionBtn>
     )
   ) : unavailable ? (
-    <Badge>{unavailable}</Badge>
+    <SoldOut>{unavailable}</SoldOut>
   ) : null
 
   return (
-    <Card $dim={Boolean(unavailable)}>
-      <Top>
+    <Card $dim={Boolean(unavailable)} $plain={plain}>
+      <Top $plain={plain}>
         <Text>
-          <MetaTop>
-            <VegMark
-              veg={item.isVegetarian}
-              size={15}
-              label={t(item.isVegetarian ? 'common:labels.veg' : 'common:labels.nonVeg')}
-            />
-            {item.isBestseller && <Badge tone="brand">{t('dish.bestseller')}</Badge>}
-            {quantity > 0 && hasOptions && (
-              <InCart>{t('dish.inCart', { count: quantity })}</InCart>
-            )}
-          </MetaTop>
-          <Name>
-            <NameButton type="button" onClick={onOpen}>
-              {item.name}
-            </NameButton>
-          </Name>
-          {!portions && (
-            <Price>
-              {hasOptions && item.variants.length > 1
-                ? t('dish.startsAt', { price: formatMoney(item.basePrice, currency) })
-                : formatMoney(item.basePrice, currency)}
-            </Price>
+          {!plain && (
+            <MetaTop>
+              {mark}
+              {notes}
+            </MetaTop>
           )}
+          <MenuLine>
+            {plain && mark}
+            <Name>
+              <NameButton type="button" onClick={onOpen}>
+                {item.name}
+              </NameButton>
+            </Name>
+            {plain && (
+              <>
+                <Leader aria-hidden />
+                {price}
+              </>
+            )}
+          </MenuLine>
+          {!plain && !portions && price}
           {item.description && <Desc>{item.description}</Desc>}
           <Facts>
+            {plain && notes}
+            {spice && <Fact $spicy>{spice}</Fact>}
             {item.prepMinutes ? (
-              <Fact>
-                <Clock aria-hidden />
-                {t('dish.prep', { count: item.prepMinutes })}
-              </Fact>
+              <Fact>{t('dish.prep', { count: item.prepMinutes })}</Fact>
             ) : null}
-            {spice && (
-              <Fact $spicy>
-                <Flame aria-hidden />
-                {spice}
-              </Fact>
-            )}
             {served && <Fact>{served}</Fact>}
           </Facts>
         </Text>
 
-        <MediaColumn>
-          {item.imageUrl ? (
-            <PhotoFrame>
-              <Photo
-                src={item.imageUrl}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                onError={hideBrokenImage}
-              />
-            </PhotoFrame>
-          ) : (
-            <MediaPlaceholder aria-hidden $veg={item.isVegetarian}>
-              <UtensilsCrossed />
-            </MediaPlaceholder>
+        <MediaColumn $photo={Boolean(item.imageUrl)}>
+          {item.imageUrl && (
+            <Photo
+              src={item.imageUrl}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              onError={hideBrokenImage}
+            />
           )}
           {actionNode && <ActionAnchor $over={Boolean(item.imageUrl)}>{actionNode}</ActionAnchor>}
         </MediaColumn>

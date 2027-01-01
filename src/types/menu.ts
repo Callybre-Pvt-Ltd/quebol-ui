@@ -50,6 +50,8 @@ export interface MenuItem {
   availableUntil: string | null
   /** Available, and inside its daily window when the server answered. */
   isOrderableNow: boolean
+  /** What goes well with it. Only on the guest menu. */
+  upsellItemIds?: string[]
   createdAt: string
 }
 

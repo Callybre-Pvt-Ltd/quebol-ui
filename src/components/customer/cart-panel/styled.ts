@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { fontSizes, fontWeights, palette, radii, shadows, spacing } from '@/styles/theme'
+import { fontSizes, fontWeights, palette, radii, spacing } from '@/styles/theme'
 
 export const Panel = styled.aside`
   position: sticky;
@@ -11,8 +11,7 @@ export const Panel = styled.aside`
   max-height: calc(100dvh - ${spacing['3xl']});
   background: ${palette.white};
   border: 1px solid ${palette.line};
-  border-radius: ${radii.xl};
-  box-shadow: ${shadows.card};
+  border-radius: ${radii.lg};
   overflow: hidden;
 `
 
@@ -28,8 +27,9 @@ export const Head = styled.header`
 `
 
 export const Title = styled.h2`
-  font-size: ${fontSizes.h3};
-  font-weight: ${fontWeights.semibold};
+  font-size: ${fontSizes.h2};
+  font-weight: ${fontWeights.bold};
+  letter-spacing: -0.02em;
   color: ${palette.ink};
 `
 
@@ -57,7 +57,7 @@ export const Lines = styled.ul`
   flex: 1;
   min-height: 0;
   margin: 0;
-  padding: 0;
+  padding: 0 ${spacing.lg};
   overflow-y: auto;
   list-style: none;
 `

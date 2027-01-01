@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 import type { Socket } from 'socket.io-client'
 
 import { useLiveSocket } from '@/hooks/global/use-live-socket/helper'
@@ -52,6 +53,9 @@ interface PushMessage {
   itemsAdded?: boolean
 }
 
+/** Where orders are watched. Elsewhere the offer would sit on top of somebody's work. */
+const SETUP_PAGES = new Set(['/dashboard', '/dashboard/home'])
+
 const seen = new Map<string, number>()
 
 function remember(id: string): boolean {
@@ -65,6 +69,7 @@ function remember(id: string): boolean {
 export function useKitchenAlerts(restaurantId: string | undefined) {
   const { t } = useTranslation(['dashboard', 'common', 'settings'])
   const queryClient = useQueryClient()
+  const { pathname } = useLocation()
   const [alert, setAlert] = useState<KitchenAlert | null>(null)
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>('default')
   const [setupHidden, setSetupHidden] = useState(
@@ -271,6 +276,7 @@ export function useKitchenAlerts(restaurantId: string | undefined) {
     dismiss,
     permission,
     showSetup:
+      SETUP_PAGES.has(pathname) &&
       Boolean(restaurantId) &&
       permission === 'default' &&
       !setupHidden &&

@@ -1,4 +1,3 @@
-import { Plus, UtensilsCrossed } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { unavailableLabel } from '@/components/customer/food-card/helper'
@@ -8,11 +7,9 @@ import { formatMoney } from '@/utils/format'
 import { hideBrokenImage } from '@/utils/image'
 
 import {
-  Foot,
   Name,
   Photo,
   PhotoFallback,
-  PlusPill,
   Price,
   Rail,
   Section,
@@ -50,23 +47,14 @@ export function DishRail({ title, items, currency, onOpen }: DishRailProps) {
                   onError={hideBrokenImage}
                 />
               ) : (
-                <PhotoFallback aria-hidden $veg={item.isVegetarian}>
-                  <UtensilsCrossed />
-                </PhotoFallback>
+                <PhotoFallback aria-hidden>{item.name.charAt(0)}</PhotoFallback>
               )}
               <Text>
                 <Name>
                   <VegMark veg={item.isVegetarian} size={13} />
                   <span>{item.name}</span>
                 </Name>
-                <Foot>
-                  <Price>{soldOut ?? formatMoney(item.basePrice, currency)}</Price>
-                  {!soldOut && (
-                    <PlusPill aria-hidden>
-                      <Plus />
-                    </PlusPill>
-                  )}
-                </Foot>
+                <Price>{soldOut ?? formatMoney(item.basePrice, currency)}</Price>
               </Text>
             </Tile>
           )

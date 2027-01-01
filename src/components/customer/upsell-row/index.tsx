@@ -9,15 +9,14 @@ import { useCartUpsells } from './helper'
 import { Info, Label, Name, Price, Rail, Suggestion, Thumb, Wrap } from './styled'
 
 export interface UpsellRowProps {
-  slug: string
   currency: string
   itemsById: Map<string, MenuItem>
   onAdd: (item: MenuItem) => void
 }
 
-export function UpsellRow({ slug, currency, itemsById, onAdd }: UpsellRowProps) {
+export function UpsellRow({ currency, itemsById, onAdd }: UpsellRowProps) {
   const { t } = useTranslation(['guest', 'common'])
-  const suggestions = useCartUpsells(slug, itemsById)
+  const suggestions = useCartUpsells(itemsById)
 
   if (suggestions.length === 0) return null
 

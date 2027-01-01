@@ -82,7 +82,6 @@ export function useCartPage() {
 
   return {
     restaurant,
-    slug,
     block,
     cart,
     bill,

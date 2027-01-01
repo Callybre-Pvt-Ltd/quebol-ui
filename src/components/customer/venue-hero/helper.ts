@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
@@ -25,6 +26,7 @@ function openLabel(service: ServiceWindow) {
 export function useVenueHero(restaurant: PublicRestaurant) {
   const { t } = useTranslation('guest')
   const now = useNow(60_000)
+  const [expanded, setExpanded] = useState(false)
   const summaryQuery = useQuery({
     queryKey: queryKeys.publicReviewSummary(restaurant.slug),
     queryFn: () => reviewsApi.publicSummary(restaurant.slug),
@@ -37,19 +39,26 @@ export function useVenueHero(restaurant: PublicRestaurant) {
   const service = serviceWindow(restaurant.openingHours, new Date(now))
   const label = openLabel(service)
 
+  const hours =
+    service.slots.length > 0
+      ? t('venue.today', {
+          hours: service.slots
+            .map((slot) => `${formatClock(slot.opens)} – ${formatClock(slot.closes)}`)
+            .join(', '),
+        })
+      : null
+
   return {
+    expanded,
+    toggle: () => setExpanded((value) => !value),
+    hasDetails: Boolean(
+      restaurant.description || hours || restaurant.phone || restaurant.mapsUrl || restaurant.address,
+    ),
     rating: showRating && summary ? summary.average.toFixed(1) : null,
     ratingCount: summary?.count ?? 0,
     isOpen: service.open,
     openLabel: service.open === null ? null : t(label.key, { time: label.time }),
-    hours:
-      service.slots.length > 0
-        ? t('venue.today', {
-            hours: service.slots
-              .map((slot) => `${formatClock(slot.opens)} – ${formatClock(slot.closes)}`)
-              .join(', '),
-          })
-        : null,
+    hours,
     telHref: restaurant.phone ? `tel:${restaurant.phone.replace(/\s+/g, '')}` : null,
     mapsHref:
       restaurant.mapsUrl?.trim() ||

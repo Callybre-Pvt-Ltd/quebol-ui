@@ -6,6 +6,7 @@ import { useLocation, useNavigate, useParams, useSearchParams } from 'react-rout
 import { useNow } from '@/hooks/global/use-now/helper'
 import { usePlatformStatus } from '@/hooks/global/use-platform-status/helper'
 import { useDocumentBrand } from '@/hooks/theme/use-document-brand/helper'
+import { useGuestSurface } from '@/hooks/theme/use-guest-surface/helper'
 import { ApiRequestError } from '@/lib/api/client'
 import { publicApi } from '@/lib/api/public'
 import { guestProfileStore } from '@/lib/customer/guest-profile-store'
@@ -17,10 +18,12 @@ import {
   hasNamedTableSession,
   hasParcelSession,
 } from '@/lib/customer/table-session'
+import { freshFor } from '@/lib/query/cache'
 import { queryKeys } from '@/lib/query/keys'
 import type { OrderType } from '@/types/order'
 import type { UnavailableReason } from '@/types/restaurant'
 import { orderingBlock } from '@/utils/customer/ordering-block'
+import { guestPrimary } from '@/utils/theme/brand-palette'
 
 const UNAVAILABLE_HINT_KEYS = {
   NOT_PUBLISHED: 'unavailable.notPublished',
@@ -28,8 +31,6 @@ const UNAVAILABLE_HINT_KEYS = {
 } as const satisfies Record<UnavailableReason, string>
 
 const PROFILE_RETRIES = 4
-/** A venue can pause ordering at any moment, so its profile is looked at often. */
-const PROFILE_FRESH_MS = 60_000
 
 function isNotFound(error: unknown): boolean {
   return error instanceof ApiRequestError && error.status === 404
@@ -82,8 +83,8 @@ export function useCustomerLayout() {
     enabled: Boolean(slug),
     // A venue that was unpublished a minute ago may be live now: only a serving
     // answer is worth trusting for long.
-    staleTime: (q) => (q.state.data?.isServing === false ? 0 : PROFILE_FRESH_MS),
-    refetchInterval: PROFILE_FRESH_MS,
+    staleTime: (q) => (q.state.data?.isServing === false ? 0 : freshFor.guest),
+    refetchInterval: freshFor.guest,
     // The first scan after a quiet spell can land on an API that is still waking
     // up. Keep trying for a while instead of telling a seated guest the menu
     // does not exist; a real 404 stops at once.
@@ -97,7 +98,7 @@ export function useCustomerLayout() {
     void queryClient.prefetchQuery({
       queryKey: queryKeys.publicMenu(slug),
       queryFn: () => publicApi.getMenu(slug),
-      staleTime: PROFILE_FRESH_MS,
+      staleTime: freshFor.guest,
     })
   }, [slug, query.data?.isServing, queryClient])
 
@@ -290,7 +291,8 @@ export function useCustomerLayout() {
   ])
 
   const restPath = location.pathname.replace(new RegExp(`^/r/${slug}`), '') || '/menu'
-  const brand = useDocumentBrand(query.data?.primaryColor)
+  useGuestSurface()
+  const brand = useDocumentBrand(guestPrimary(query.data?.primaryColor))
 
   return {
     slug,

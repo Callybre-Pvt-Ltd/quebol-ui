@@ -26,7 +26,6 @@ export function MenuFilters({ diet, onDiet }: MenuFiltersProps) {
       <Chip
         type="button"
         $active={diet === 'veg'}
-        $kind="veg"
         aria-pressed={diet === 'veg'}
         onClick={() => onDiet(diet === 'veg' ? 'all' : 'veg')}
       >
@@ -36,7 +35,6 @@ export function MenuFilters({ diet, onDiet }: MenuFiltersProps) {
       <Chip
         type="button"
         $active={diet === 'nonveg'}
-        $kind="nonveg"
         aria-pressed={diet === 'nonveg'}
         onClick={() => onDiet(diet === 'nonveg' ? 'all' : 'nonveg')}
       >

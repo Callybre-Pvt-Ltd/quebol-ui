@@ -15,7 +15,7 @@ export const Banner = styled.div<{ $place: InstallPlace }>`
   left: ${spacing.md};
   right: ${spacing.md};
   bottom: calc(${({ $place }) => clearance[$place]} + env(safe-area-inset-bottom, 0px));
-  z-index: ${({ theme }) => theme.zIndex.toast};
+  z-index: ${({ theme }) => theme.zIndex.overlay};
   display: grid;
   gap: ${spacing.md};
   padding: ${spacing.lg};

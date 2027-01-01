@@ -1,52 +1,31 @@
 import styled from 'styled-components'
 
 import { focusRing, hideScrollbar } from '@/styles/mixins'
-import { fontSizes, fontWeights, palette, radii, tones, transitions } from '@/styles/theme'
+import { fontSizes, fontWeights, palette, radii, spacing, transitions } from '@/styles/theme'
+import { brandVar } from '@/utils/theme/brand-palette'
 
 export const Row = styled.div`
   display: flex;
   flex-wrap: nowrap;
-  gap: 6px;
+  gap: ${spacing.sm};
   min-width: 0;
   overflow-x: auto;
   ${hideScrollbar};
 `
 
-export const Chip = styled.button<{ $active: boolean; $kind?: 'veg' | 'nonveg' }>`
+export const Chip = styled.button<{ $active: boolean }>`
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 0 12px;
-  font-size: ${fontSizes.labelSm};
-  font-weight: ${fontWeights.semibold};
-  color: ${({ $active, $kind }) =>
-    $active
-      ? $kind === 'veg'
-        ? tones.success.fg
-        : $kind === 'nonveg'
-          ? tones.danger.fg
-          : palette.white
-      : palette.inkSoft};
-  background: ${({ $active, $kind }) =>
-    $active
-      ? $kind === 'veg'
-        ? tones.success.bg
-        : $kind === 'nonveg'
-          ? tones.danger.bg
-          : palette.ink
-      : palette.white};
-  border: 1px solid
-    ${({ $active, $kind }) =>
-      $active
-        ? $kind === 'veg'
-          ? tones.success.border
-          : $kind === 'nonveg'
-            ? tones.danger.border
-            : palette.ink
-        : palette.line};
-  border-radius: ${radii.full};
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 ${spacing.md};
+  font-size: ${fontSizes.label};
+  font-weight: ${fontWeights.medium};
+  color: ${({ $active }) => ($active ? palette.ink : palette.inkSoft)};
+  background: ${({ $active }) => ($active ? brandVar.surfaceTint : 'transparent')};
+  border: 1px solid ${({ $active }) => ($active ? brandVar.border : palette.lineStrong)};
+  border-radius: ${radii.sm};
   transition:
     background ${transitions.fast},
     border-color ${transitions.fast},
@@ -55,9 +34,9 @@ export const Chip = styled.button<{ $active: boolean; $kind?: 'veg' | 'nonveg' }
   ${focusRing};
 
   @media (hover: hover) {
-    &:not([aria-pressed='true']):hover {
-      border-color: ${palette.lineStrong};
+    &:hover {
       color: ${palette.ink};
+      border-color: ${palette.inkMuted};
     }
   }
 `

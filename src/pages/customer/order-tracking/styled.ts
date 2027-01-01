@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { fontSizes, fontWeights, palette, radii, shadows, spacing } from '@/styles/theme'
+import { fontSizes, fontWeights, palette, spacing } from '@/styles/theme'
 
 export const Page = styled.div`
   flex: 1;
@@ -24,22 +24,15 @@ export const Page = styled.div`
 export const Header = styled.header`
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: ${spacing.md};
-  padding: ${spacing.lg};
-  background: ${palette.white};
-  border: 1px solid ${palette.line};
-  border-radius: ${radii.xl};
-  box-shadow: ${shadows.card};
+  gap: ${spacing.lg};
+  padding: ${spacing.md} 0 ${spacing.lg};
+  border-bottom: 1px solid ${palette.lineStrong};
 
   > div {
     flex: 1 1 240px;
     min-width: 0;
-  }
-
-  ${({ theme }) => theme.media.md} {
-    padding: ${spacing.xl};
   }
 `
 
@@ -54,15 +47,12 @@ export const Meta = styled.div`
 `
 
 export const Headline = styled.h1`
-  margin: ${spacing.xs} 0 4px;
-  font-size: 1.25rem;
+  margin: ${spacing.xs} 0 ${spacing.sm};
+  font-size: ${fontSizes.section};
   font-weight: ${fontWeights.bold};
-  letter-spacing: -0.02em;
-  color: ${palette.ink};
-
-  ${({ theme }) => theme.media.md} {
-    font-size: ${fontSizes.h1};
-  }
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 `
 
 export const Hint = styled.p`

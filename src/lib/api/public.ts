@@ -1,7 +1,6 @@
 import { api } from '@/lib/api/client'
-import type { LogEventPayload } from '@/types/analytics'
 import type { CreateCustomerSessionPayload, CustomerSession, Quote } from '@/types/customer'
-import type { Menu, Upsells } from '@/types/menu'
+import type { Menu } from '@/types/menu'
 import type { PublicOffer } from '@/types/offer'
 import type { CreateOrderItemPayload, Order } from '@/types/order'
 import type { PublicRestaurant } from '@/types/restaurant'
@@ -28,15 +27,6 @@ export const publicApi = {
   ): Promise<Quote> {
     const { data } = await api.post<Quote>(`/public/restaurants/${slug}/quote`, payload)
     return data
-  },
-  async getUpsells(slug: string, menuItemId: string): Promise<Upsells> {
-    const { data } = await api.get<Upsells>(
-      `/public/restaurants/${slug}/menu-items/${menuItemId}/upsells`,
-    )
-    return data
-  },
-  async logEvent(slug: string, payload: LogEventPayload): Promise<void> {
-    await api.post(`/public/restaurants/${slug}/events`, payload)
   },
   /** Check in. The only response that ever carries the session's token. */
   async createSession(

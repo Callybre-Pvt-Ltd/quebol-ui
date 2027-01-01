@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
 import { focusRing, slideUp } from '@/styles/mixins'
-import { fontSizes, fontWeights, radii, shadows, spacing } from '@/styles/theme'
+import { fontSizes, fontWeights, radii, shadows, spacing, transitions } from '@/styles/theme'
 import { brandVar } from '@/utils/theme/brand-palette'
 
 export const Slot = styled.div`
@@ -29,14 +29,19 @@ export const Bar = styled.button`
   min-height: 52px;
   padding: 0 ${spacing.lg};
   font-size: ${fontSizes.bodySm};
-  font-weight: ${fontWeights.bold};
+  font-weight: ${fontWeights.semibold};
   color: ${brandVar.onPrimary};
   background: ${brandVar.primary};
-  border-radius: ${radii.xl};
+  border-radius: ${radii.lg};
   box-shadow: ${shadows.lg};
   pointer-events: auto;
   touch-action: manipulation;
+  transition: transform ${transitions.fast};
   ${focusRing};
+
+  &:active {
+    transform: scale(0.985);
+  }
 
   svg {
     flex-shrink: 0;
@@ -52,11 +57,7 @@ export const Bar = styled.button`
 `
 
 export const Count = styled.span`
-  padding: 3px 10px;
-  font-size: ${fontSizes.labelSm};
   font-variant-numeric: tabular-nums;
-  background: rgba(255, 255, 255, 0.22);
-  border-radius: ${radii.full};
 `
 
 export const Go = styled.span`

@@ -10,6 +10,8 @@
 export const freshFor = {
   /** Socket-backed lists — events do the real work, this only covers the gap. */
   live: 30_000,
+  /** What a guest browses. Ordering is checked by the server whatever the phone shows. */
+  guest: 3 * 60_000,
   /** Platform console reads — mutations call `useAdminRefresh()` to invalidate. */
   admin: 2 * 60_000,
   /** Changes only when someone on this device acts, and that invalidates it. */

@@ -7,9 +7,22 @@ import type { CartLine } from '@/lib/cart/lines'
 import type { QuoteLine } from '@/types/customer'
 import { chosenOptions } from '@/utils/customer/dish'
 import { formatMoney } from '@/utils/format'
+import { hideBrokenImage } from '@/utils/image'
 
 import { lineProblem } from './helper'
-import { Actions, Controls, Head, Line, Name, Options, Price, Problem, TextButton } from './styled'
+import {
+  Actions,
+  Body,
+  Controls,
+  Head,
+  Line,
+  Name,
+  Options,
+  Photo,
+  Price,
+  Problem,
+  TextButton,
+} from './styled'
 
 export interface CartLineItemProps {
   line: CartLine
@@ -37,40 +50,45 @@ export function CartLineItem({
 
   return (
     <Line $problem={Boolean(problem)}>
-      <Head>
-        <VegMark veg={line.item.isVegetarian} size={16} />
-        <Name>{line.item.name}</Name>
-        {!problem && (
-          <Price>{formatMoney(quoted?.lineTotal ?? line.unitPrice * line.quantity, currency)}</Price>
-        )}
-      </Head>
-      {options.length > 0 && <Options>{options.join(', ')}</Options>}
-      {line.notes && <Options>{t('cart.noteLabel', { note: line.notes })}</Options>}
-      {problem ? (
-        <Controls>
-          <Problem>{problem.text}</Problem>
-          <Button size="sm" variant="outline" onClick={problem.fixable ? onEdit : onRemove}>
-            {t(problem.fixable ? 'cart.chooseAgain' : 'cart.remove')}
-          </Button>
-        </Controls>
-      ) : (
-        <Controls>
-          <Actions>
-            <TextButton type="button" onClick={onEdit}>
-              {t('cart.edit')}
-            </TextButton>
-            <TextButton type="button" onClick={onRemove}>
-              {t('cart.remove')}
-            </TextButton>
-          </Actions>
-          <QuantityControl
-            size="sm"
-            value={line.quantity}
-            onIncrement={onIncrement}
-            onDecrement={onDecrement}
-          />
-        </Controls>
+      {line.item.imageUrl && (
+        <Photo src={line.item.imageUrl} alt="" loading="lazy" onError={hideBrokenImage} />
       )}
+      <Body>
+        <Head>
+          <VegMark veg={line.item.isVegetarian} size={16} />
+          <Name>{line.item.name}</Name>
+          {!problem && (
+            <Price>{formatMoney(quoted?.lineTotal ?? line.unitPrice * line.quantity, currency)}</Price>
+          )}
+        </Head>
+        {options.length > 0 && <Options>{options.join(', ')}</Options>}
+        {line.notes && <Options>{t('cart.noteLabel', { note: line.notes })}</Options>}
+        {problem ? (
+          <Controls>
+            <Problem>{problem.text}</Problem>
+            <Button size="sm" variant="outline" onClick={problem.fixable ? onEdit : onRemove}>
+              {t(problem.fixable ? 'cart.chooseAgain' : 'cart.remove')}
+            </Button>
+          </Controls>
+        ) : (
+          <Controls>
+            <Actions>
+              <TextButton type="button" onClick={onEdit}>
+                {t('cart.edit')}
+              </TextButton>
+              <TextButton type="button" onClick={onRemove}>
+                {t('cart.remove')}
+              </TextButton>
+            </Actions>
+            <QuantityControl
+              size="sm"
+              value={line.quantity}
+              onIncrement={onIncrement}
+              onDecrement={onDecrement}
+            />
+          </Controls>
+        )}
+      </Body>
     </Line>
   )
 }

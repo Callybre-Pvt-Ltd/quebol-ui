@@ -1,6 +1,7 @@
 /** Persist in-flight menu AI/Excel jobs so banners survive closing the site. */
 
 const scanKey = (restaurantId: string) => `quebol.menuScanJob.${restaurantId}`
+const photoHintKey = (restaurantId: string) => `quebol.photoHintSeen.${restaurantId}`
 const importKey = (restaurantId: string) => `quebol.menuImportJob.${restaurantId}`
 
 function read(key: string): string | null {
@@ -66,4 +67,13 @@ export function writeScanDraft(restaurantId: string, jobId: string, draft: unkno
 
 export function clearScanDraft(restaurantId: string) {
   write(draftKey(restaurantId), null)
+}
+
+/** How many bare dishes there were when the owner last said "not now" to photos. */
+export function readPhotoHint(restaurantId: string) {
+  return Number(read(photoHintKey(restaurantId)) ?? 0)
+}
+
+export function writePhotoHint(restaurantId: string, bareDishes: number) {
+  write(photoHintKey(restaurantId), String(bareDishes))
 }

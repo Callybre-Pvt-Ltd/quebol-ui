@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components'
 
 import { focusRing, hideScrollbar } from '@/styles/mixins'
-import { fontSizes, fontWeights, palette, radii, shadows, spacing, transitions } from '@/styles/theme'
+import { fontSizes, fontWeights, palette, radii, spacing, transitions } from '@/styles/theme'
 import { brandVar } from '@/utils/theme/brand-palette'
 
 export const List = styled.nav<{ $vertical: boolean }>`
@@ -13,25 +13,28 @@ export const List = styled.nav<{ $vertical: boolean }>`
     $vertical
       ? css`
           flex-direction: column;
-          gap: 4px;
+          gap: 2px;
         `
       : css`
-          gap: 6px;
+          gap: ${spacing.xl};
           margin-inline: calc(-1 * var(--guest-gutter, 0px));
-          padding: 0 var(--guest-gutter, 0px) ${spacing.sm};
+          padding: 0 var(--guest-gutter, 0px);
           overflow-x: auto;
-          scroll-snap-type: x proximity;
+          scroll-padding-inline: var(--guest-gutter, 0px);
           ${hideScrollbar};
+
+          ${({ theme }) => theme.media.lg} {
+            margin-inline: 0;
+            padding-inline: 0;
+          }
         `}
 `
 
 export const Tab = styled.button<{ $active: boolean; $vertical: boolean }>`
-  font-size: ${fontSizes.labelSm};
+  font-size: ${fontSizes.bodySm};
   font-weight: ${({ $active }) => ($active ? fontWeights.semibold : fontWeights.medium)};
-  transition:
-    color ${transitions.fast},
-    background ${transitions.fast},
-    border-color ${transitions.fast};
+  color: ${({ $active }) => ($active ? palette.ink : palette.inkMuted)};
+  transition: color ${transitions.fast};
   touch-action: manipulation;
   ${focusRing};
 
@@ -40,43 +43,24 @@ export const Tab = styled.button<{ $active: boolean; $vertical: boolean }>`
       ? css`
           min-height: 40px;
           padding: ${spacing.sm} ${spacing.md};
-          font-size: ${fontSizes.bodySm};
           text-align: left;
-          color: ${$active ? palette.ink : palette.inkSoft};
           overflow-wrap: anywhere;
-          background: ${$active ? brandVar.surfaceTint : 'transparent'};
-          border-left: 3px solid ${$active ? brandVar.primary : 'transparent'};
-          border-radius: 0 ${radii.md} ${radii.md} 0;
+          background: ${$active ? palette.canvasAlt : 'transparent'};
+          border-radius: ${radii.sm};
         `
       : css`
           flex-shrink: 0;
-          min-height: 34px;
+          min-height: 42px;
           max-width: 60vw;
-          padding: 0 14px;
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
-          scroll-snap-align: start;
-          color: ${$active ? brandVar.onPrimary : palette.inkSoft};
-          background: ${$active ? brandVar.primary : palette.white};
-          border: 1px solid ${$active ? brandVar.primary : palette.line};
-          border-radius: ${radii.full};
-          box-shadow: ${$active ? shadows.sm : 'none'};
+          box-shadow: inset 0 -3px 0 ${$active ? brandVar.primary : 'transparent'};
         `}
 
   @media (hover: hover) {
     &:hover {
-      ${({ $vertical, $active }) =>
-        $vertical
-          ? css`
-              color: ${palette.ink};
-              background: ${$active ? brandVar.surfaceTint : palette.canvas};
-            `
-          : !$active &&
-            css`
-              color: ${palette.ink};
-              border-color: ${palette.lineStrong};
-            `}
+      color: ${palette.ink};
     }
   }
 `

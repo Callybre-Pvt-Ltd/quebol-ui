@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useDeferredValue, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
@@ -50,7 +50,8 @@ export function useMenuPage() {
   // kitchen marks default, so an untouched card is already orderable.
   const [portions, setPortions] = useState<Record<string, string>>({})
 
-  const term = search.trim().toLowerCase()
+  // Typing stays instant on a long menu: the list catches up a moment later.
+  const term = useDeferredValue(search.trim().toLowerCase())
   const canAdd = canOrder && block === null
 
   const visibleGroups = useMemo<MenuCategoryGroup[]>(() => {
@@ -78,7 +79,7 @@ export function useMenuPage() {
   const openDish = (item: MenuItem) => {
     sheet.openItem(item, portionFor(item))
     remember(item.id)
-    track('ITEM_VIEW', { targetId: item.id })
+    track('ITEM_VIEW', item.id)
   }
 
   return {
@@ -167,7 +168,7 @@ export function useMenuPage() {
     },
     cartCount: canOrder ? cart.count : 0,
     goToCart: () => navigate(customerPath(slug, '/cart', tableNumber, roomNumber)),
-    trackOfferView: (offerId: string) => track('OFFER_VIEW', { targetId: offerId }),
+    trackOfferView: (offerId: string) => track('OFFER_VIEW', offerId),
     openOrder,
     goTrack: () => {
       if (openOrder) {

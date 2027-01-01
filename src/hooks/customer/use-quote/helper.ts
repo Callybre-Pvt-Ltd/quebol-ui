@@ -9,8 +9,8 @@ import { useCart } from '@/lib/cart/cart-context'
 import { queryKeys } from '@/lib/query/keys'
 import type { QuoteLine } from '@/types/customer'
 
-const SETTLE_MS = 250
-const FRESH_MS = 20_000
+const SETTLE_MS = 400
+const FRESH_MS = 60_000
 
 /**
  * The bill for what is in the basket, from the server.

@@ -10,7 +10,7 @@ export const Wrap = styled.div`
   grid-auto-columns: minmax(0, 1fr);
   gap: ${spacing.xs};
   width: 100%;
-  max-width: 260px;
+  max-width: 300px;
   min-width: 0;
 `
 

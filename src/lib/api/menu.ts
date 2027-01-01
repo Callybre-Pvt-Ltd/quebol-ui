@@ -61,6 +61,12 @@ export interface MenuItemPayload {
   addonGroups: AddonGroupPayload[]
 }
 
+/** A dish and the library photo it should show. */
+export interface LibraryPhotoChoice {
+  itemId: string
+  photo: string
+}
+
 /** The most dishes one bulk request accepts. */
 const BULK_LIMIT = 300
 
@@ -189,6 +195,18 @@ export const menuApi = {
       const { data } = await api.post<{ updated: number }>(
         `/restaurants/${restaurantId}/menu-items/bulk`,
         { ...payload, itemIds: payload.itemIds.slice(start, start + BULK_LIMIT) },
+      )
+      updated += data.updated
+    }
+    return updated
+  },
+  /** Gives dishes without a photo one from the library. Returns how many got one. */
+  async setLibraryPhotos(restaurantId: string, photos: LibraryPhotoChoice[]): Promise<number> {
+    let updated = 0
+    for (let start = 0; start < photos.length; start += BULK_LIMIT) {
+      const { data } = await api.post<{ updated: number }>(
+        `/restaurants/${restaurantId}/menu-items/photos`,
+        { photos: photos.slice(start, start + BULK_LIMIT) },
       )
       updated += data.updated
     }

@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { fontSizes, fontWeights, palette, radii, shadows, spacing } from '@/styles/theme'
+import { fontSizes, fontWeights, palette, spacing } from '@/styles/theme'
 
 export const Screen = styled.div`
   display: grid;
@@ -33,15 +33,13 @@ export const Panel = styled.div`
 export const Form = styled.form`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: ${spacing.lg};
-  padding: ${spacing.lg};
-  background: ${palette.white};
-  border: 1px solid ${palette.line};
-  border-radius: ${radii.xl};
-  box-shadow: ${shadows.card};
+  gap: ${spacing.xl};
+  padding-top: ${spacing.xl};
+  border-top: 1px solid ${palette.line};
 
-  ${({ theme }) => theme.media.sm} {
-    padding: ${spacing['2xl']};
+  ${({ theme }) => theme.media.lg} {
+    padding-top: 0;
+    border-top: 0;
   }
 `
 
@@ -51,8 +49,9 @@ export const Heading = styled.div`
 `
 
 export const Title = styled.h2`
-  font-size: ${fontSizes.h2};
-  font-weight: ${fontWeights.semibold};
+  font-size: ${fontSizes.h1};
+  font-weight: ${fontWeights.bold};
+  letter-spacing: -0.03em;
 `
 
 export const Hint = styled.p`

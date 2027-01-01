@@ -114,7 +114,7 @@ export const SetupBar = styled.div`
   left: 12px;
   right: 12px;
   bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-  z-index: ${({ theme }) => theme.zIndex.toast};
+  z-index: ${({ theme }) => theme.zIndex.overlay};
   display: grid;
   gap: ${spacing.sm};
   padding: ${spacing.md} ${spacing.lg};

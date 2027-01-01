@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
 import { focusRing, hideScrollbar, truncate } from '@/styles/mixins'
-import { fontSizes, fontWeights, palette, radii, shadows, spacing, transitions } from '@/styles/theme'
+import { fontSizes, fontWeights, palette, radii, spacing, transitions } from '@/styles/theme'
 import { brandVar } from '@/utils/theme/brand-palette'
 
 export const Wrap = styled.section`
@@ -17,33 +17,32 @@ export const Rail = styled.div`
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--guest-gutter, 0px);
   ${hideScrollbar};
+
+  ${({ theme }) => theme.media.lg} {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
 `
 
 export const Offer = styled.button`
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: ${spacing.sm};
+  gap: ${spacing.md};
   max-width: min(300px, 82vw);
   min-width: 0;
-  min-height: 54px;
-  padding: ${spacing.sm} ${spacing.md};
+  min-height: 56px;
+  padding: ${spacing.sm} ${spacing.lg};
   text-align: left;
-  background: ${palette.white};
-  border: 1px solid ${palette.line};
-  border-radius: ${radii.xl};
-  box-shadow: ${shadows.card};
+  background: ${brandVar.surfaceTint};
+  border: 1px dashed ${brandVar.border};
+  border-radius: ${radii.sm};
   scroll-snap-align: start;
-  transition:
-    border-color ${transitions.fast},
-    box-shadow ${transitions.fast};
+  transition: transform ${transitions.fast};
   ${focusRing};
 
-  @media (hover: hover) {
-    &:hover {
-      border-color: ${palette.lineStrong};
-      box-shadow: ${shadows.sm};
-    }
+  &:active {
+    transform: scale(0.98);
   }
 `
 

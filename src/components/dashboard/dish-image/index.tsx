@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/global/button'
 
-import { ACCEPTED_IMAGE_TYPES, useDishImage } from './helper'
+import { ACCEPTED_IMAGE_TYPES } from '@/utils/menu/photo-file'
+
+import { useDishImage } from './helper'
 import { Actions, ErrorText, HiddenInput, Hint, PickLabel, Preview, Row } from './styled'
 
 export interface DishImageProps {
@@ -26,7 +28,7 @@ export function DishImage({ src, onPick, onRemove }: DishImageProps) {
           id={image.inputId}
           type="file"
           accept={ACCEPTED_IMAGE_TYPES}
-          onChange={image.pick}
+          onChange={(event) => void image.pick(event)}
         />
         <PickLabel htmlFor={image.inputId}>
           {src ? t('dish.photoReplace') : t('dish.photoAdd')}

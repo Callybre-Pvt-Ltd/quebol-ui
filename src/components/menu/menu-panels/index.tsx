@@ -11,6 +11,7 @@ import type { CategoryListProps } from '@/components/menu/category-list/helper'
 import { CategoryModal } from '@/components/menu/category-modal'
 import { DishEditor } from '@/components/menu/dish-editor'
 import { GuestPreview } from '@/components/menu/guest-preview'
+import { PhotoFill } from '@/components/menu/photo-fill'
 import type { MenuPageState } from '@/pages/dashboard/menu/helper'
 import type { Restaurant } from '@/types/restaurant'
 
@@ -131,6 +132,7 @@ export function MenuPanels({ page, restaurant, categoryList }: MenuPanelsProps) 
           onClose={closePanel}
         />
       )}
+      {panel?.kind === 'photos' && <PhotoFill menu={menu} onClose={closePanel} />}
       {panel?.kind === 'preview' && (
         <GuestPreview restaurant={restaurant} groups={menu.groups} onClose={closePanel} />
       )}

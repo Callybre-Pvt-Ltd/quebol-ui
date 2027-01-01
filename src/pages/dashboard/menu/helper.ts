@@ -22,6 +22,7 @@ import { queryKeys } from '@/lib/query/keys'
 import type { BulkItemsPayload, MenuItem } from '@/types/menu'
 import type { Restaurant } from '@/types/restaurant'
 import { errorMessage } from '@/utils/error-message'
+import { readPhotoHint, writePhotoHint } from '@/utils/menu/job-persistence'
 
 /** One layer is open at a time, on top of the list or the dish editor. */
 type Panel =
@@ -29,7 +30,7 @@ type Panel =
   | { kind: 'category'; draft: CategoryDraft }
   | { kind: 'deleteCategory'; group: NamedCategory }
   | { kind: 'deleteDish'; item: MenuItem }
-  | { kind: 'bulkDelete' | 'bulkPrice' | 'bulkMove' | 'preview' }
+  | { kind: 'bulkDelete' | 'bulkPrice' | 'bulkMove' | 'preview' | 'photos' }
 
 /** Null id while adding. */
 interface Editing {
@@ -51,6 +52,7 @@ export function useMenuPage(restaurant: Restaurant) {
   const template = useSheetTemplate(restaurantId)
   const { features } = usePlatformStatus()
   const [panel, setPanel] = useState<Panel | null>(null)
+  const [photoHintSeen, setPhotoHintSeen] = useState(() => readPhotoHint(restaurantId))
   const [editing, setEditing] = useState<Editing | null>(() => {
     const id = params.get('dish')
     return id ? { id: id === NEW ? null : id, categoryId: '' } : null
@@ -141,12 +143,16 @@ export function useMenuPage(restaurant: Restaurant) {
       },
     )
 
+  const bareDishes = dishes.filter((dish) => !dish.imageUrl).length
+
   const moreActions: ActionMenuItem[] = [
+    { id: 'photos', label: t('more.photos'), disabled: bareDishes === 0 },
     { id: 'pair', label: t('more.pair'), disabled: pairing.running || dishes.length < 2 },
     { id: 'select', label: t('more.select'), disabled: dishes.length === 0 },
     { id: 'template', label: t('sheet.template'), disabled: template.isPending },
   ]
   const runMore: Record<string, () => void> = {
+    photos: () => setPanel({ kind: 'photos' }),
     pair: () =>
       void pairing.start().catch((error: unknown) => toast.error(errorMessage(error, t('saveFailed')))),
     select: browser.startSelecting,
@@ -186,6 +192,12 @@ export function useMenuPage(restaurant: Restaurant) {
     closeDish,
     keepDishOpen: () => setParam('dish', editing?.id ?? NEW),
     canAddDish: visible.length > 0,
+    /** Asked again only once more bare dishes turn up, such as after an import. */
+    photoHint: bareDishes > photoHintSeen ? bareDishes : 0,
+    hidePhotoHint: () => {
+      writePhotoHint(restaurantId, bareDishes)
+      setPhotoHintSeen(bareDishes)
+    },
     moreActions,
     pickMore: (id: string) => runMore[id]?.(),
     openCategory: (id: string | null) => {

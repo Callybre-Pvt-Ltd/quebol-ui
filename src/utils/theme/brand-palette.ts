@@ -4,6 +4,15 @@
 
 export const PLATFORM_PRIMARY = '#FF9F1C'
 
+/** What a guest menu wears until the venue picks a colour: clay, easy on the eye. */
+const GUEST_PRIMARY = '#A9502B'
+
+/** The venue's own colour, or the quiet default when it never chose one. */
+export function guestPrimary(primaryColor: string | null | undefined): string {
+  const chosen = normalizeHex(primaryColor ?? '')
+  return chosen && chosen !== PLATFORM_PRIMARY ? chosen : GUEST_PRIMARY
+}
+
 /** Saffron deep enough for small white text: 5:1, and 7:1 on hover. */
 const PLATFORM_ACTION = { fill: '#B45309', hover: '#92400E' }
 

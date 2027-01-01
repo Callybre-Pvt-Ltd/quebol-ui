@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import { menuApi } from '@/lib/api/menu'
-import type { CreateCategoryPayload, MenuItemPayload } from '@/lib/api/menu'
+import type { CreateCategoryPayload, LibraryPhotoChoice, MenuItemPayload } from '@/lib/api/menu'
 import { toast } from '@/lib/notify/toast'
 import { freshFor } from '@/lib/query/cache'
 import { invalidatePublicVenue } from '@/lib/query/invalidate-public'
@@ -12,6 +12,7 @@ import type { BulkItemsPayload, Menu, MenuCategoryGroup, MenuItem } from '@/type
 import type { Restaurant } from '@/types/restaurant'
 import { errorMessage } from '@/utils/error-message'
 import { arrangeMenu } from '@/utils/menu/dish-filters'
+import { libraryPhotoUrl } from '@/utils/menu/dish-photo-match'
 import { withBulk, withCategory, withDish } from '@/utils/menu/menu-cache'
 
 type QuickPatch = Partial<Pick<MenuItemPayload, 'isAvailable' | 'isFeatured' | 'basePrice'>>
@@ -139,6 +140,20 @@ export function useMenu(restaurant: Restaurant) {
     },
   })
 
+  const fillPhotos = useMutation({
+    mutationFn: (photos: LibraryPhotoChoice[]) => menuApi.setLibraryPhotos(restaurantId, photos),
+    onSuccess: (_updated, photos) => {
+      const chosen = new Map(photos.map(({ itemId, photo }) => [itemId, libraryPhotoUrl(photo)]))
+      settle(
+        eachDish((item) => ({ ...item, imageUrl: item.imageUrl ?? chosen.get(item.id) ?? null })),
+      )
+    },
+    onError: (error) => {
+      refresh()
+      toast.error(errorMessage(error, t('saveFailed')))
+    },
+  })
+
   return {
     query,
     groups,
@@ -152,6 +167,7 @@ export function useMenu(restaurant: Restaurant) {
     saveCategory,
     deleteCategory,
     bulk,
+    fillPhotos,
   }
 }
 

@@ -34,6 +34,7 @@ import {
   Grid,
   LegalLink,
   LegalRow,
+  LoadingRows,
   Main,
   Page,
   Results,
@@ -138,11 +139,11 @@ export function MenuPage() {
             )}
 
             {menuQuery.isLoading && (
-              <Grid aria-busy>
+              <LoadingRows aria-busy>
                 {[1, 2, 3, 4, 5, 6].map((slot) => (
-                  <Skeleton key={slot} height="152px" />
+                  <Skeleton key={slot} height="128px" />
                 ))}
-              </Grid>
+              </LoadingRows>
             )}
             {menuQuery.isError && !menuQuery.data && (
               <LoadError onRetry={() => void menuQuery.refetch()} />

@@ -28,7 +28,8 @@ export function useOpenOrder(restaurantId: string) {
     queryFn: () => publicApi.getOpenOrder(),
     enabled: Boolean(session?.id && hasToken),
     staleTime: freshFor.live,
-    refetchInterval: fallbackPoll(live, 30_000),
+    refetchInterval: (query) =>
+      fallbackPoll(live, isOpenOrder(query.state.data) ? 30_000 : freshFor.guest),
   })
 
   const fromSession = isOpenOrder(openQuery.data) ? openQuery.data : null
