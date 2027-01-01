@@ -17,14 +17,16 @@ interface PersistedPayload {
   entries: CachedEntry[]
 }
 
-/** Queries we never persist across reloads (transient searches, auth secrets, payment polls). */
+/**
+ * Queries we never persist across reloads: transient searches, auth secrets, payment
+ * polls, and the photo library, which ships with the app and changes with it.
+ */
+const NOT_PERSISTED = new Set(['payOnline', 'menuScan', 'sheetImport', 'pairing', 'photo-library'])
+
 function shouldPersist(queryKey: QueryKey): boolean {
   const head = queryKey[0]
   if (typeof head !== 'string') return false
-  if (head === 'payOnline' || head === 'menuScan' || head === 'sheetImport' || head === 'pairing') {
-    return false
-  }
-  return true
+  return !NOT_PERSISTED.has(head)
 }
 
 export function clearPersistedQueryCache(): void {
