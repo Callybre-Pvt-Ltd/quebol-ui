@@ -2,9 +2,9 @@ import { useTranslation } from 'react-i18next'
 
 import { CtaLink } from '@/components/landing/cta-link'
 import { Section } from '@/components/landing/section'
-import { SECTIONS } from '@/constants/site'
+import { PRODUCT_HUNT, SECTIONS } from '@/constants/site'
 
-import { Lead, Panel, Title } from './styled'
+import { Actions, Lead, Panel, Title } from './styled'
 
 export function Closing({ cta }: { cta: { to: string; label: string } }) {
   const { t } = useTranslation('landing')
@@ -14,7 +14,12 @@ export function Closing({ cta }: { cta: { to: string; label: string } }) {
       <Panel>
         <Title>{t('closing.title')}</Title>
         <Lead>{t('closing.lead')}</Lead>
-        <CtaLink to={cta.to}>{cta.label}</CtaLink>
+        <Actions>
+          <CtaLink to={cta.to}>{cta.label}</CtaLink>
+          <CtaLink to={PRODUCT_HUNT.launch} variant="outline" newTab>
+            {t('productHunt.visit')}
+          </CtaLink>
+        </Actions>
       </Panel>
     </Section>
   )

@@ -9,6 +9,8 @@ export interface CtaLinkProps {
   variant?: ButtonVariant
   size?: ButtonSize
   fullWidth?: boolean
+  /** For addresses outside the app. */
+  newTab?: boolean
   onClick?: () => void
   children: ReactNode
 }
@@ -19,6 +21,7 @@ export function CtaLink({
   variant = 'primary',
   size = 'lg',
   fullWidth = false,
+  newTab = false,
   onClick,
   children,
 }: CtaLinkProps) {
@@ -26,6 +29,8 @@ export function CtaLink({
     <StyledButton
       as={Link}
       to={to}
+      target={newTab ? '_blank' : undefined}
+      rel={newTab ? 'noopener noreferrer' : undefined}
       $variant={variant}
       $size={size}
       $fullWidth={fullWidth}

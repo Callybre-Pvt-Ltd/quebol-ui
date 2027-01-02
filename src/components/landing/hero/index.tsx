@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { CtaLink } from '@/components/landing/cta-link'
+import { ProductHuntBadge } from '@/components/landing/product-hunt-badge'
 import { ProductShot } from '@/components/landing/product-shot'
 import { SHOTS } from '@/constants/landing-shots'
 import { SECTIONS, sectionPath } from '@/constants/site'
@@ -22,6 +23,7 @@ export function Hero({ cta }: { cta: { to: string; label: string } }) {
               {t('hero.secondary')}
             </CtaLink>
           </Actions>
+          <ProductHuntBadge />
         </Copy>
         <Visual>
           <Board>

@@ -178,6 +178,11 @@ export const landing = {
     lead: 'Create your account, add your menu and try it with one table before you print the rest.',
   },
 
+  productHunt: {
+    badgeAlt: 'Quebol - Guests scan, order, and your kitchen gets the ticket | Product Hunt',
+    visit: 'See us on Product Hunt',
+  },
+
   footer: {
     tagline: 'QR menus and table ordering for restaurants, cafes and hotels.',
     label: 'Footer',

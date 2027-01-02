@@ -12,8 +12,12 @@ export const Panel = styled.div`
   min-width: 0;
   margin-inline: auto;
   text-align: center;
+`
 
-  a {
-    margin-top: ${spacing.sm};
-  }
+export const Actions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: ${spacing.md};
+  margin-top: ${spacing.sm};
 `
